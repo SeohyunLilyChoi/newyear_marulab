@@ -12,8 +12,16 @@
   gap: 12px;
 }
 
-/* 해설은 하단 버튼 바로 위에 붙도록 */
+/* 해설 + 하단 버튼을 한 덩어리로 화면 아래에 고정.
+   화면이 작으면 보기 위로 겹쳐(앞에) 보이고, 큰 화면에서는 전처럼 버튼 바로 위에 붙음 */
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+
+/* 아래 보기와 겹칠 때 글자가 읽히도록 흰 배경, 위쪽 24px은 부드럽게 흐려짐 */
 .feedback {
-  margin-top: auto;
-  padding-top: 32px;
+  padding: 24px 20px 0;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 24px);
 }

@@ -66,14 +66,29 @@ function QuizPage({ quizSet, onFinish }: Props) {
   // 사지선다·OX 모두 정답 확인 후 해설 표시
   const showFeedback = phase !== 'answering'
 
-  let footer
+  let button
   if (phase === 'answering') {
-    footer = <BottomButton label="정답 확인" onClick={handleCheck} disabled={selected === null} />
+    button = <BottomButton label="정답 확인" onClick={handleCheck} disabled={selected === null} />
   } else if (phase === 'wrong') {
-    footer = <BottomButton label="다시 풀기" onClick={handleRetry} />
+    button = <BottomButton label="다시 풀기" onClick={handleRetry} />
   } else {
-    footer = <BottomButton label={isLast ? quizSet.finishLabel : '다음 문제'} onClick={handleNext} />
+    button = <BottomButton label={isLast ? quizSet.finishLabel : '다음 문제'} onClick={handleNext} />
   }
+
+  // 해설은 하단 버튼과 함께 화면 아래에 고정 → 화면이 작아도 스크롤 없이 버튼 바로 위(보기 앞)에 보임
+  const footer = (
+    <div className={styles.footer}>
+      {showFeedback && (
+        <div className={styles.feedback}>
+          <QuizFeedback
+            result={phase === 'correct' ? 'correct' : 'wrong'}
+            message={phase === 'correct' ? quiz.correctFeedback : quiz.wrongFeedback}
+          />
+        </div>
+      )}
+      {button}
+    </div>
+  )
 
   return (
     <MobileScreen footer={footer}>
@@ -106,15 +121,6 @@ function QuizPage({ quizSet, onFinish }: Props) {
           />
         )}
       </div>
-
-      {showFeedback && (
-        <div className={styles.feedback}>
-          <QuizFeedback
-            result={phase === 'correct' ? 'correct' : 'wrong'}
-            message={phase === 'correct' ? quiz.correctFeedback : quiz.wrongFeedback}
-          />
-        </div>
-      )}
     </MobileScreen>
   )
 }

@@ -1,71 +1,51 @@
+/* 이미지 전체를 화면 배경으로 (9:16 일러스트).
+   폰 화면이 더 길쭉해서 좌우가 잘리므로, 선물상자~수달 꼬리가 양쪽 같은 여백(약 18px)으로 보이도록 가로 기준점 90%
+   (360×800 기준으로 계산) */
+.screen {
+  background:
+    /* 제목·설명 글자가 흰 지붕 위에서도 보이도록 위쪽 검은 그라데이션 (설명 문구가 끝나는 화면 위 ~35%까지 진하게, 45%에서 사라짐) */
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.3) 32%, rgba(0, 0, 0, 0) 45%),
+    /* 하단 버튼이 잘 보이도록 이미지 위·버튼 뒤에 검은 그라데이션 (화면 아래 35%) */
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 65%, rgba(0, 0, 0, 0.5) 100%),
+    #3b3fc4 url('../assets/landing/landing-bg.jpg') 90% center / cover no-repeat;
+}
+
 .intro {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  margin-top: 32px;
-}
-
-.chip {
-  padding: 4px 6px;
-  border-radius: 10px;
-  background: var(--color-primary);
+  align-items: center;
+  margin-top: 52px;
   color: #fff;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: normal;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(20, 24, 90, 0.35);
 }
 
+/* 화면 폭(최대 480px)에서 좌우 여백 20px씩 뺀 폭을 거의 채우는 크기.
+   두 줄 중 긴 줄 '연말정산 퀴즈'가 주아체 글자 크기 1px당 폭 약 5.2px → 0.18배면 폭의 약 94% */
 .title {
-  margin: 12px 0 0;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 36px;
-  color: #000;
+  margin: 0;
+  font-family: 'Jua', Pretendard, sans-serif;
+  font-size: calc((min(100vw, 480px) - 40px) * 0.18);
+  font-weight: 400;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.titleLine,
+.titleLead {
+  display: block;
+}
+
+/* 첫 줄('13월의 월급,')은 조금 작게 */
+.titleLead {
+  font-size: 0.72em;
 }
 
 .description {
-  margin-top: 10px;
-  color: var(--color-gray900);
-  font-size: 16px;
+  margin-top: 6px;
+  font-size: 18px;
   font-weight: 500;
-  line-height: 24px;
+  line-height: 26px;
   white-space: pre-line;
   word-break: keep-all;
-}
-
-.character {
-  display: block;
-  width: auto;
-  height: 160px;
-  margin: 32px auto 0;
-}
-
-.info {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 32px 0 24px;
-  padding: 16px;
-  border: 1px solid var(--color-line-gray);
-  border-radius: 8px;
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.row dt {
-  color: var(--color-blue-gray);
-  font-weight: 500;
-}
-
-.row dd {
-  margin: 0;
-  color: #000;
-  font-weight: 600;
-  text-align: right;
 }

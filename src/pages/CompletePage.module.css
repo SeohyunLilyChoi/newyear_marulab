@@ -145,21 +145,12 @@
   height: 30px;
 }
 
-/* 마루랩월드: 원본 PNG(941×1672)에서 Figma 크롭 영역 140×54 */
-.world .appLogo {
-  position: relative;
+/* 마루랩월드: Figma 크롭 영역만 잘라 둔 PNG(420×160) → 140×54 */
+.world .appLogo img {
+  display: block;
   width: 140px;
   height: 54px;
-  overflow: hidden;
-}
-
-.world .appLogo img {
-  position: absolute;
-  top: -29.03%;
-  left: -3.77%;
-  width: 105.05%;
-  height: 487.06%;
-  max-width: none;
+  object-fit: contain;
 }
 
 .storeButtons {

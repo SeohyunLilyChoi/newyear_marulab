@@ -25,7 +25,7 @@ export interface OxQuiz extends QuizBase {
 export type Quiz = ChoiceQuiz | OxQuiz
 
 export interface QuizSet {
-  /** 랜딩·완료 페이지 제목 (예: 연말정산 퀴즈) */
+  /** 시작 화면 제목. \n으로 줄바꿈 */
   title: string
   /** 랜딩 페이지 소개 문구. \n 지원 */
   description: string
