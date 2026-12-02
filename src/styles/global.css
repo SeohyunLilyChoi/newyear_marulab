@@ -1,0 +1,57 @@
+@import 'pretendard/dist/web/static/pretendard.css';
+
+:root {
+  /* Figma 디자인 토큰 */
+  --color-primary: #0866fb;
+  --color-line-blue: #009bff;
+  --color-bg-blue: #ecf7ff;
+  --color-gray900: #191919;
+  --color-line-gray: #eaeaea;
+  --color-blue-gray: #7e8e99;
+  --color-heart: #ff5d5d;
+  --color-wrong-bg: #ffeee9;
+  --color-wrong-line: #ffcfc2;
+  --color-correct: #00c91e;
+  --color-correct-border: #008714;
+  --color-correct-bg: #d8ffd6;
+  --color-correct-panel: #ebffe8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  color: #000;
+  -webkit-font-smoothing: antialiased;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+#root {
+  min-height: 100dvh;
+}

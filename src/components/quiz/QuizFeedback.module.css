@@ -1,0 +1,91 @@
+.feedback {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 24px;
+}
+
+.character {
+  position: relative;
+  flex-shrink: 0;
+  width: 59px;
+  height: 59px;
+  overflow: hidden;
+}
+
+.character img {
+  position: absolute;
+  max-width: none;
+}
+
+/* Figma 크롭 값 그대로 */
+.correct .character img {
+  top: 3.2%;
+  left: 8.7%;
+  width: 81.54%;
+  height: 101.89%;
+}
+
+.wrong .character img {
+  top: 0;
+  left: -9.1%;
+  width: 112.42%;
+  height: 108.47%;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.subtitle {
+  margin-top: 5px;
+  color: var(--color-gray900);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.correct .title {
+  color: var(--color-correct);
+}
+
+.wrong .title {
+  color: var(--color-heart);
+}
+
+.box {
+  padding: 14px;
+  border: 1px solid;
+  border-radius: 8px;
+}
+
+.correct .box {
+  border-color: var(--color-correct-bg);
+  background: var(--color-correct-panel);
+}
+
+.wrong .box {
+  border-color: var(--color-wrong-line);
+  background: var(--color-wrong-bg);
+}
+
+.message {
+  color: #000;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  word-break: keep-all;
+}
+
+.message strong {
+  font-weight: 800;
+}

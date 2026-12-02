@@ -1,0 +1,80 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40px;
+  text-align: center;
+}
+
+.character {
+  display: block;
+  width: auto;
+  height: 160px;
+}
+
+.title {
+  margin: 20px 0 0;
+  color: var(--color-correct);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: var(--color-gray900);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.card {
+  margin: 32px 0 24px;
+  padding: 20px;
+  border: 1px solid var(--color-line-gray);
+  border-radius: 8px;
+}
+
+.cardLabel {
+  color: var(--color-blue-gray);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.score {
+  margin-top: 4px;
+  color: var(--color-gray900);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.score strong {
+  color: var(--color-line-blue);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.track {
+  height: 5px;
+  margin-top: 12px;
+  border-radius: 10px;
+  background: var(--color-line-gray);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 10px;
+  background: var(--color-primary);
+}
+
+.message {
+  margin-top: 12px;
+  color: #000;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  word-break: keep-all;
+}

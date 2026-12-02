@@ -1,0 +1,51 @@
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  /* 배지 높이(22px) 기준 — 배지가 없어도 아래 레이아웃 위치 유지 */
+  min-height: 22px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.badge {
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.label {
+  /* 배지가 없어도 오른쪽 정렬 유지 */
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.percent {
+  color: var(--color-primary);
+}
+
+.track {
+  height: 5px;
+  border-radius: 10px;
+  background: var(--color-line-gray);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 10px;
+  background: var(--color-primary);
+  transition: width 0.3s ease;
+}

@@ -1,0 +1,19 @@
+.question {
+  margin-top: 32px;
+}
+
+.answers {
+  margin-top: 32px;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 해설은 하단 버튼 바로 위에 붙도록 */
+.feedback {
+  margin-top: auto;
+  padding-top: 32px;
+}

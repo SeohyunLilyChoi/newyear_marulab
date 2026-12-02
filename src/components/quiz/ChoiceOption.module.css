@@ -1,0 +1,81 @@
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 14px;
+  border: 1px solid var(--color-line-gray);
+  border-radius: 6px;
+  background: #fff;
+  text-align: left;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.number {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-blue-gray);
+  border-radius: 13px;
+  color: var(--color-blue-gray);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.label {
+  color: #000;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.option img {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* 선택됨 */
+.selected {
+  border-color: var(--color-primary);
+  background: var(--color-bg-blue);
+}
+
+.selected .number {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* 오답 */
+.wrong {
+  border-color: var(--color-heart);
+  background: var(--color-wrong-bg);
+}
+
+.wrong .number {
+  border-color: var(--color-heart);
+  background: var(--color-heart);
+  color: #fff;
+}
+
+/* 정답 */
+.correct {
+  border-color: var(--color-correct-border);
+  background: var(--color-correct-bg);
+}
+
+.correct .number {
+  border-color: var(--color-correct);
+  background: var(--color-correct);
+  color: #fff;
+}

@@ -1,0 +1,24 @@
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.number {
+  font-size: 20px;
+  line-height: normal;
+  color: var(--color-line-blue);
+}
+
+/* Figma: 줄 높이 24px + 줄 간격 6px → 30px 피치.
+   위아래 -3px로 첫 줄/마지막 줄 위치를 Figma와 맞춤 */
+.text {
+  margin: -3px 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 30px;
+  color: #000;
+  white-space: pre-line;
+  word-break: keep-all;
+}
