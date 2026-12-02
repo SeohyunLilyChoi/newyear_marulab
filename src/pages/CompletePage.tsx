@@ -1,50 +1,76 @@
-import character from '../assets/quiz/character-correct.png'
-import BottomButton from '../components/common/BottomButton'
+import robot from '../assets/quiz/character-robot.png'
+import appleIcon from '../assets/store/apple.svg'
+import androidIcon from '../assets/store/android.svg'
 import MobileScreen from '../components/layout/MobileScreen'
-import type { QuizResult, QuizSet } from '../types/quiz'
+import { APP_LINK_GROUPS } from '../constants/links'
+import type { QuizResult } from '../types/quiz'
 import styles from './CompletePage.module.css'
 
 interface Props {
-  quizSet: QuizSet
   result: QuizResult
-  onRestart: () => void
 }
 
-function resultMessage({ total, firstTryCorrect }: QuizResult) {
-  if (firstTryCorrect === total) return '완벽해요! 모든 문제를 한 번에 맞혔어요.'
-  if (firstTryCorrect * 2 >= total) return '잘했어요! 헷갈렸던 개념만 한 번 더 확인해 보세요.'
-  return '다시 풀어 보면서 개념을 익혀 보세요.'
-}
-
-function CompletePage({ quizSet, result, onRestart }: Props) {
+/** Figma '학습 완료' 프레임 (8:135) */
+function CompletePage({ result }: Props) {
   const percent = Math.round((result.firstTryCorrect / result.total) * 100)
 
   return (
-    <MobileScreen footer={<BottomButton label="처음으로" onClick={onRestart} />}>
-      <div className={styles.hero}>
-        <img className={styles.character} src={character} alt="" />
-        <h1 className={styles.title}>퀴즈 완료!</h1>
-        <p className={styles.subtitle}>
-          {quizSet.title} {result.total}문항을 모두 풀었어요
-        </p>
-      </div>
+    <MobileScreen hideHeader>
+      <div className={styles.body}>
+        <section className={styles.hero}>
+          <div className={styles.robot}>
+            <div className={styles.robotCrop}>
+              <img src={robot} alt="" />
+            </div>
+          </div>
 
-      <section className={styles.card} aria-label="퀴즈 결과">
-        <p className={styles.cardLabel}>한 번에 맞힌 문제</p>
-        <p className={styles.score}>
-          <strong>{result.firstTryCorrect}</strong> / {result.total}
-        </p>
-        <div
-          className={styles.track}
-          role="progressbar"
-          aria-valuenow={percent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
-          <div className={styles.fill} style={{ width: `${percent}%` }} />
-        </div>
-        <p className={styles.message}>{resultMessage(result)}</p>
-      </section>
+          <div className={styles.heading}>
+            <h1 className={styles.title}>퀴즈를 마쳤어요!</h1>
+            <p className={styles.subtitle}>랜덤 상품을 받아보세요.</p>
+          </div>
+
+          <div className={styles.progressCard}>
+            <div className={styles.progressHead}>
+              <span>한 번에 맞힌 문제</span>
+              <strong>
+                {result.firstTryCorrect}/{result.total}개
+              </strong>
+            </div>
+            <div
+              className={styles.progressTrack}
+              role="progressbar"
+              aria-valuenow={percent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <div className={styles.progressFill} style={{ width: `${percent}%` }} />
+            </div>
+          </div>
+        </section>
+
+        {APP_LINK_GROUPS.map((group) => (
+          <section
+            key={group.logoAlt}
+            className={`${styles.appCard} ${styles[group.variant]}`}
+            aria-label={`${group.logoAlt} 앱 다운로드`}
+          >
+            <p className={styles.appTitle}>{group.title}</p>
+            <div className={styles.appLogo}>
+              <img src={group.logo} alt={group.logoAlt} />
+            </div>
+            <div className={styles.storeButtons}>
+              <a className={styles.storeButton} href={group.appStore} target="_blank" rel="noopener noreferrer">
+                <img src={appleIcon} alt="" width={14} height={16} />
+                App Store
+              </a>
+              <a className={styles.storeButton} href={group.googlePlay} target="_blank" rel="noopener noreferrer">
+                <img src={androidIcon} alt="" width={14} height={17} />
+                Google Play
+              </a>
+            </div>
+          </section>
+        ))}
+      </div>
     </MobileScreen>
   )
 }

@@ -6,13 +6,15 @@ interface Props {
   children: ReactNode
   /** 하단 고정 버튼 영역 */
   footer?: ReactNode
+  /** 로고 헤더 숨김 */
+  hideHeader?: boolean
 }
 
 /** 로고 헤더 + 본문(좌우 20px) + 하단 버튼 */
-function MobileScreen({ children, footer }: Props) {
+function MobileScreen({ children, footer, hideHeader }: Props) {
   return (
     <div className={styles.screen}>
-      <AppHeader />
+      {!hideHeader && <AppHeader />}
       <main className={styles.body}>{children}</main>
       {footer}
     </div>

@@ -24,9 +24,7 @@ function App() {
     return <QuizPage quizSet={quizSet} onFinish={(result) => go({ name: 'complete', result })} />
   }
   if (screen.name === 'complete') {
-    return (
-      <CompletePage quizSet={quizSet} result={screen.result} onRestart={() => go({ name: 'landing' })} />
-    )
+    return <CompletePage result={screen.result} />
   }
   return <LandingPage quizSet={quizSet} onStart={() => go({ name: 'quiz' })} />
 }
