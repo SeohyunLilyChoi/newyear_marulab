@@ -15,7 +15,7 @@ function CompletePage({ result }: Props) {
   const percent = Math.round((result.firstTryCorrect / result.total) * 100)
 
   return (
-    <MobileScreen hideHeader>
+    <MobileScreen hideHeader className={styles.enter}>
       <div className={styles.body}>
         <section className={styles.hero}>
           <div className={styles.robot}>

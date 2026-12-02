@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import QuizProgress from '../components/quiz/QuizProgress'
 import QuizQuestion from '../components/quiz/QuizQuestion'
 import ChoiceOption, { type ChoiceState } from '../components/quiz/ChoiceOption'
@@ -10,6 +10,14 @@ import type { OxAnswer, QuizResult, QuizSet } from '../types/quiz'
 import styles from './QuizPage.module.css'
 
 type Phase = 'answering' | 'correct' | 'wrong'
+
+// 마지막 문제 → 완료 페이지 전환 타이밍 (ms)
+const FILL_DURATION = 500 // 진행률 막대가 100%까지 차는 시간 (QuizProgress 트랜지션과 맞춤)
+const HOLD_DURATION = 250 // 다 찬 막대를 잠깐 보여주는 시간
+const FADE_DURATION = 300 // 퀴즈 화면이 사라지는 시간 (QuizPage.module.css .leaving과 맞춤)
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 interface Props {
   quizSet: QuizSet
@@ -24,12 +32,33 @@ function QuizPage({ quizSet, onFinish }: Props) {
   const [phase, setPhase] = useState<Phase>('answering')
   // 한 번이라도 틀린 문제 id
   const [missedIds, setMissedIds] = useState<Set<string>>(() => new Set())
+  // 마지막 문제에서 '결과 보기'를 누른 뒤 전환 중인 단계
+  const [finishing, setFinishing] = useState<'idle' | 'filling' | 'leaving'>('idle')
 
   const quiz = quizzes[index]
   const isLast = index === quizzes.length - 1
-  const solvedCount = index + (phase === 'correct' ? 1 : 0)
-  const percent = Math.round((solvedCount / quizzes.length) * 100)
+  // 진행률은 '다음 문제'로 넘어갈 때만 오름. 마지막엔 '결과 보기'를 눌러야 100%
+  const passedCount = finishing === 'idle' ? index : quizzes.length
+  const percent = Math.round((passedCount / quizzes.length) * 100)
   const locked = phase !== 'answering'
+  const result: QuizResult = { total: quizzes.length, firstTryCorrect: quizzes.length - missedIds.size }
+
+  // 막대 채우기 → 잠깐 대기 → 화면 페이드아웃 → 완료 페이지
+  useEffect(() => {
+    if (finishing === 'idle') return
+    if (prefersReducedMotion()) {
+      onFinish(result)
+      return
+    }
+    const delay = finishing === 'filling' ? FILL_DURATION + HOLD_DURATION : FADE_DURATION
+    const timer = window.setTimeout(() => {
+      if (finishing === 'filling') setFinishing('leaving')
+      else onFinish(result)
+    }, delay)
+    return () => window.clearTimeout(timer)
+    // result는 finishing 동안 바뀌지 않음
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finishing])
 
   const handleCheck = () => {
     if (selected === null) return
@@ -48,7 +77,7 @@ function QuizPage({ quizSet, onFinish }: Props) {
 
   const handleNext = () => {
     if (isLast) {
-      onFinish({ total: quizzes.length, firstTryCorrect: quizzes.length - missedIds.size })
+      if (finishing === 'idle') setFinishing('filling')
       return
     }
     setIndex(index + 1)
@@ -72,7 +101,13 @@ function QuizPage({ quizSet, onFinish }: Props) {
   } else if (phase === 'wrong') {
     button = <BottomButton label="다시 풀기" onClick={handleRetry} />
   } else {
-    button = <BottomButton label={isLast ? quizSet.finishLabel : '다음 문제'} onClick={handleNext} />
+    button = (
+      <BottomButton
+        label={isLast ? quizSet.finishLabel : '다음 문제'}
+        onClick={handleNext}
+        disabled={finishing !== 'idle'}
+      />
+    )
   }
 
   // 해설은 하단 버튼과 함께 화면 아래에 고정 → 화면이 작아도 스크롤 없이 버튼 바로 위(보기 앞)에 보임
@@ -91,7 +126,7 @@ function QuizPage({ quizSet, onFinish }: Props) {
   )
 
   return (
-    <MobileScreen footer={footer}>
+    <MobileScreen footer={footer} className={finishing === 'leaving' ? styles.leaving : undefined}>
       <QuizProgress badge={quizSet.badge} percent={percent} />
 
       <div className={styles.question}>
