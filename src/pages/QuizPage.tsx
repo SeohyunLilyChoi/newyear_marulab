@@ -127,7 +127,9 @@ function QuizPage({ quizSet, onFinish }: Props) {
 
   return (
     <MobileScreen footer={footer} className={finishing === 'leaving' ? styles.leaving : undefined}>
-      <QuizProgress badge={quizSet.badge} percent={percent} />
+      <div className={styles.progress}>
+        <QuizProgress badge={quizSet.badge} percent={percent} />
+      </div>
 
       <div className={styles.question}>
         <QuizQuestion number={index + 1} text={quiz.question} />

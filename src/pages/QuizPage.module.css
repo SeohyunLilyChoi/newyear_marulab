@@ -1,3 +1,8 @@
+.progress {
+  /* 헤더 없이 화면 위 여백 */
+  margin-top: 32px;
+}
+
 .question {
   margin-top: 32px;
 }
@@ -24,6 +29,25 @@
 .feedback {
   padding: 24px 20px 0;
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 24px);
+  /* 나타날 때 살짝 아래에서 위로 */
+  animation: feedback-in 0.3s ease-out both;
+}
+
+@keyframes feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback {
+    animation: none;
+  }
 }
 
 /* 완료 페이지로 넘어가기 직전 페이드아웃 (QuizPage FADE_DURATION과 맞춤) */

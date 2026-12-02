@@ -14,7 +14,6 @@ interface Props {
 function LandingPage({ quizSet, onStart }: Props) {
   return (
     <MobileScreen
-      hideHeader
       className={styles.screen}
       footer={<BottomButton label="퀴즈 시작하기" onClick={onStart} transparent />}
     >
