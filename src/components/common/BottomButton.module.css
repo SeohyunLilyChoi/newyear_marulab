@@ -23,6 +23,9 @@
   font-weight: 600;
   line-height: normal;
   white-space: nowrap;
+  /* iOS 더블탭 확대·지연 방지 */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .button:disabled {
