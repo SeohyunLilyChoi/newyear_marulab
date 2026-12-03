@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import PrizeResult, { BIG_PRIZES } from '../components/complete/PrizeResult'
+import PrizeResult from '../components/complete/PrizeResult'
+import { BIG_PRIZES } from '../constants/prizes'
 import MobileScreen from '../components/layout/MobileScreen'
 import { celebrate } from '../lib/celebrate'
 

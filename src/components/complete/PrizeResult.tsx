@@ -1,24 +1,8 @@
-import cashImg from '../../assets/prizes/cash.png'
-import contentImg from '../../assets/prizes/content.png'
-import giftsetImg from '../../assets/prizes/giftset.png'
-import hariboImg from '../../assets/prizes/haribo.png'
-import tumblerImg from '../../assets/prizes/tumbler.png'
 import type { DrawResult } from '../../lib/draw'
+import { BIG_PRIZES, PRIZE_IMAGE } from '../../constants/prizes'
 import styles from './PrizeResult.module.css'
 
-/** 상품 이미지 (140px 영역에 맞춤). 이미지가 없는 상품은 이모지 */
-const PRIZE_IMAGE: Record<string, string> = {
-  giftset: giftsetImg,
-  tumbler: tumblerImg,
-  cash: cashImg,
-  content: contentImg,
-  haribo: hariboImg,
-}
-
 const PRIZE_EMOJI: Record<string, string> = {}
-
-/** 대형 상품: 강조 표시 */
-export const BIG_PRIZES = new Set(['giftset', 'tumbler'])
 
 interface Props {
   result: DrawResult

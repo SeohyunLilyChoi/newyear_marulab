@@ -1,0 +1,84 @@
+/* 뽑기 기계(312px 폭 표시) 유리 돔: 중심 가로 50%·위에서 약 125px, 반지름 약 110px.
+   돔 모양 원으로 잘라 상품이 유리 안에서만 보이게 함 */
+.glass {
+  position: absolute;
+  top: 125px;
+  left: 50%;
+  width: 212px;
+  height: 212px;
+  margin: -106px 0 0 -106px;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.prize {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 136px;
+  height: 136px;
+  margin: -62px 0 0 -68px; /* 가운데보다 6px 아래 */
+  animation: slide-through 3.6s linear both;
+}
+
+/* 상품별 위치·크기 보정 (클래스 이름 = 상품 id) */
+
+/* 열람권: 가로로 길고 여백이 많아 작아 보여서 크게 */
+.content {
+  width: 170px;
+  height: 170px;
+  margin: -67px 0 0 -85px; /* 가운데보다 18px 아래 */
+}
+
+/* 화장품 세트: 이미지 무게중심이 오른쪽이라 10px 왼쪽으로 */
+.giftset {
+  margin-left: -78px;
+}
+
+/* 파스텔 공들 사이에서도 상품이 보이도록 뒤에 흰 빛(카드 아님), 상품과 함께 움직임 */
+.prize::before {
+  content: '';
+  position: absolute;
+  inset: -22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.7) 40%, rgba(255, 255, 255, 0) 70%);
+}
+
+.prize img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 60, 140, 0.3));
+}
+
+/* 멈춤 없이 일정한 속도로 오른쪽 → 왼쪽. 양 끝에서만 fade in / fade out
+   1.8초마다 다음 상품이 들어와 앞 상품과 130px 간격으로 이어서 흘러감 */
+@keyframes slide-through {
+  0% {
+    opacity: 0;
+    transform: translateX(130px);
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-130px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prize {
+    animation: none;
+  }
+
+  .prize:not(:last-child) {
+    display: none;
+  }
+}

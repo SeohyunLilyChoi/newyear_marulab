@@ -146,6 +146,7 @@
 
 /* 대기: 312×407, 아랫부분은 버튼 뒤 그라데이션에 살짝 가려짐 */
 .machineIdle {
+  position: relative;
   flex-shrink: 0;
   align-self: center;
   width: 312px;

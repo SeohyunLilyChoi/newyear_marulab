@@ -3,7 +3,9 @@ import robot from '../assets/quiz/character-robot.png'
 import gacha from '../assets/quiz/gacha-machine.png'
 import gachaGif from '../assets/quiz/gacha-machine.gif'
 import BottomButton from '../components/common/BottomButton'
-import PrizeResult, { BIG_PRIZES } from '../components/complete/PrizeResult'
+import PrizeInGlass from '../components/complete/PrizeInGlass'
+import PrizeResult from '../components/complete/PrizeResult'
+import { BIG_PRIZES } from '../constants/prizes'
 import MobileScreen from '../components/layout/MobileScreen'
 import { celebrate } from '../lib/celebrate'
 import { drawPrize, type DrawResult } from '../lib/draw'
@@ -92,6 +94,7 @@ function CompletePage({ result }: Props) {
         ) : (
           <div className={styles.machineIdle}>
             <img src={gacha} alt="" />
+            <PrizeInGlass />
           </div>
         )}
         {error && <p className={styles.error}>뽑기에 실패했어요. 잠시 후 다시 눌러 주세요.</p>}
