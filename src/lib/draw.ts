@@ -7,6 +7,8 @@ export interface DrawResult {
   drawnAt: string
   /** 직원이 지급 완료 처리한 시각 (없으면 null) */
   claimedAt: string | null
+  /** 참여 선물(모의투자금)을 수령 처리한 시각 (없으면 null) */
+  giftClaimedAt: string | null
 }
 
 const DEVICE_KEY = 'marulab-yearend-device-id'
@@ -44,6 +46,7 @@ export async function drawPrize(): Promise<DrawResult> {
     prizeName: row.prize_name,
     drawnAt: row.drawn_at,
     claimedAt: mine?.claimedAt ?? null,
+    giftClaimedAt: mine?.giftClaimedAt ?? null,
   }
 }
 
@@ -59,12 +62,20 @@ export async function getMyDraw(): Promise<DrawResult | null> {
     prizeName: row.prize_name,
     drawnAt: row.drawn_at,
     claimedAt: row.claimed_at,
+    giftClaimedAt: row.gift_claimed_at ?? null,
   }
 }
 
 /** 지급 완료 처리. 성공하면 완료 시각 */
 export async function claimPrize(): Promise<string> {
   const { data, error } = await supabase.rpc('claim_prize', { p_device_id: getDeviceId() })
+  if (error) throw error
+  return data as string
+}
+
+/** 참여 선물(모의투자금) 수령 처리. 성공하면 수령 시각 */
+export async function claimGift(): Promise<string> {
+  const { data, error } = await supabase.rpc('claim_gift', { p_device_id: getDeviceId() })
   if (error) throw error
   return data as string
 }

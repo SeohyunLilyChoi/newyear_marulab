@@ -17,8 +17,9 @@ export const PRIZE_IMAGE: Record<string, string> = {
   haribo: hariboImg,
 }
 
-/** 앱 안에서 지급하는 상품: 부스 확인 없이 참가자가 '상품 수령하기'로 직접 수령 처리 */
-export const APP_PRIZES = new Set(['cash', 'content'])
+/** 앱 안에서 지급하는 뽑기 상품: 부스 확인 없이 참가자가 '상품 수령하기'로 직접 수령 처리
+ *  (모의투자금은 뽑기에서 빠지고 전원에게 주는 참여 선물로 따로 표시 → ParticipationGift) */
+export const APP_PRIZES = new Set(['content'])
 
 /** 대형 상품: 강조 표시 */
 export const BIG_PRIZES = new Set(['giftset', 'tumbler', 'pot'])

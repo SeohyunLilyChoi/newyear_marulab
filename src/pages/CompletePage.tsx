@@ -3,13 +3,14 @@ import robot from '../assets/quiz/character-robot.png'
 import gacha from '../assets/quiz/gacha-machine.png'
 import gachaGif from '../assets/quiz/gacha-machine.gif'
 import BottomButton from '../components/common/BottomButton'
+import ParticipationGift from '../components/complete/ParticipationGift'
 import PrizeInGlass from '../components/complete/PrizeInGlass'
 import PrizeResult from '../components/complete/PrizeResult'
 import StaffClaim from '../components/complete/StaffClaim'
 import { APP_PRIZES, BIG_PRIZES } from '../constants/prizes'
 import MobileScreen from '../components/layout/MobileScreen'
 import { celebrate } from '../lib/celebrate'
-import { drawPrize, getMyDraw, type DrawResult } from '../lib/draw'
+import { claimGift, drawPrize, getMyDraw, type DrawResult } from '../lib/draw'
 import type { QuizResult } from '../types/quiz'
 import styles from './CompletePage.module.css'
 
@@ -105,6 +106,11 @@ function CompletePage({ result }: Props) {
           <>
             <PrizeResult result={draw} />
             {!draw.claimedAt && <StaffClaim inApp={APP_PRIZES.has(draw.prizeId)} onClaimed={(claimedAt) => setDraw({ ...draw, claimedAt })} />}
+            <ParticipationGift
+              claimedAt={draw.giftClaimedAt}
+              onClaim={claimGift}
+              onClaimed={(giftClaimedAt) => setDraw({ ...draw, giftClaimedAt })}
+            />
           </>
         ) : drawing ? (
           <div className={styles.machineDrawing} role="status" aria-label="상품을 뽑고 있어요">

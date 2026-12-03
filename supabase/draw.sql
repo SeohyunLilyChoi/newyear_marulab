@@ -9,7 +9,8 @@
 --    · 분유포트기는 24시간 중 무작위 시각 1개 (pot.sql 참고)
 --  - 탁상달력 15개도 수량 한정이라 같은 방식(24시간을 15칸으로 나눔)으로 배치, 카드는 일반 상품 스타일 (calendar.sql 참고)
 --    · 시각이 지나면 그 뒤 처음 뽑은 사람이 당첨 (못 가져가면 다음 사람에게 이월)
---  - 나머지는 일반 상품(모의투자금/열람권/하리보)을 같은 비율로 무작위 지급, 수량 제한 없음
+--  - 나머지는 일반 상품을 weight 비율로 무작위 지급, 수량 제한 없음 (열람권 2 : 하리보 1)
+--  - 모의투자금은 뽑기에서 빠지고 전원에게 주는 참여 선물 (gift.sql 참고)
 --  - 같은 기기(device_id)는 다시 뽑아도 처음 결과를 그대로 돌려줌
 --  - 표는 RLS로 막고 draw_prize() 함수로만 접근 → 공개 키로 확률·재고 조작 불가
 -- =====================================================================
@@ -50,8 +51,8 @@ insert into public.prizes (id, name, kind, weight) values
   ('tumbler', '스마트 UVC LED 살균 텀블러',     'scheduled', 0),
   ('pot',     '분유포트기',                     'scheduled', 0),
   ('calendar','2027년 탁상달력',                'scheduled', 0),
-  ('cash',    '모의투자금 300만원',             'common',    1),
-  ('content', '학습콘텐츠 열람권 3개',          'common',    1),
+  ('cash',    '모의투자금 300만원',             'common',    0),  -- 참여 선물 (뽑기 제외)
+  ('content', '강의 열람권 5개',               'common',    2),
   ('haribo',  '하리보 젤리',                    'common',    1)
 on conflict (id) do update set name = excluded.name, kind = excluded.kind, weight = excluded.weight;
 

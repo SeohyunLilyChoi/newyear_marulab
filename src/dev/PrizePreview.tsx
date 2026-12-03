@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ParticipationGift from '../components/complete/ParticipationGift'
 import PrizeResult from '../components/complete/PrizeResult'
 import { BIG_PRIZES } from '../constants/prizes'
 import MobileScreen from '../components/layout/MobileScreen'
@@ -14,8 +15,7 @@ const PRIZES: [string, string][] = [
   ['tumbler', '스마트 UVC LED 살균 텀블러'],
   ['pot', '분유포트기'],
   ['calendar', '2027년 탁상달력'],
-  ['cash', '모의투자금 300만원'],
-  ['content', '학습콘텐츠 열람권 3개'],
+  ['content', '강의 열람권 5개'],
   ['haribo', '하리보 젤리'],
 ]
 
@@ -57,8 +57,16 @@ function PrizePreview({ initial }: { initial: string }) {
       </label>
       <PrizeResult
         key={`${id}-${run}-${claimed}`}
-        result={{ drawNo: 0, prizeId: id, prizeName: name, drawnAt: PREVIEW_TIME, claimedAt: claimed ? PREVIEW_TIME : null }}
+        result={{ drawNo: 0, prizeId: id, prizeName: name, drawnAt: PREVIEW_TIME, claimedAt: claimed ? PREVIEW_TIME : null, giftClaimedAt: null }}
       />
+      <div style={{ marginTop: 16 }}>
+        <ParticipationGift
+          key={`gift-${claimed}`}
+          claimedAt={claimed ? PREVIEW_TIME : null}
+          onClaim={async () => new Date().toISOString()}
+          onClaimed={() => setClaimed(true)}
+        />
+      </div>
       <p style={{ margin: '12px 0', color: '#7e8e99', fontSize: 12, textAlign: 'center' }}>
         개발용 미리보기 · 같은 버튼을 다시 누르면 효과 재생
       </p>
