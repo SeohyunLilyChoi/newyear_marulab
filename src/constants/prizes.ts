@@ -22,4 +22,4 @@ export const PRIZE_IMAGE: Record<string, string> = {
 export const APP_PRIZES = new Set(['content'])
 
 /** 대형 상품: 강조 표시 */
-export const BIG_PRIZES = new Set(['giftset', 'tumbler', 'pot'])
+export const BIG_PRIZES = new Set(['giftset', 'tumbler', 'pot', 'calendar'])

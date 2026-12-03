@@ -7,7 +7,7 @@
 --    · 24시간을 17칸으로 나누고 칸마다 무작위 시각 1개 (앞쪽 몰림 방지)
 --    · 선물세트는 전반부 1개, 후반부 1개
 --    · 분유포트기는 24시간 중 무작위 시각 1개 (pot.sql 참고)
---  - 탁상달력 15개도 수량 한정이라 같은 방식(24시간을 15칸으로 나눔)으로 배치, 카드는 일반 상품 스타일 (calendar.sql 참고)
+--  - 탁상달력 15개도 수량 한정이라 같은 방식(24시간을 15칸으로 나눔)으로 배치, 카드는 특별 상품 스타일 (calendar.sql 참고)
 --    · 시각이 지나면 그 뒤 처음 뽑은 사람이 당첨 (못 가져가면 다음 사람에게 이월)
 --  - 나머지는 일반 상품을 weight 비율로 무작위 지급, 수량 제한 없음 (열람권 2 : 하리보 1)
 --  - 모의투자금은 뽑기에서 빠지고 전원에게 주는 참여 선물 (gift.sql 참고)
@@ -53,7 +53,7 @@ insert into public.prizes (id, name, kind, weight) values
   ('calendar','2027년 탁상달력',                'scheduled', 0),
   ('cash',    '모의투자금 300만원',             'common',    0),  -- 참여 선물 (뽑기 제외)
   ('content', '강의 열람권 5개',               'common',    2),
-  ('haribo',  '하리보 젤리',                    'common',    1)
+  ('haribo',  '달콤한 젤리',                    'common',    1)
 on conflict (id) do update set name = excluded.name, kind = excluded.kind, weight = excluded.weight;
 
 -- ---------- 대형 상품 시간 슬롯 (처음 한 번만 생성) ----------

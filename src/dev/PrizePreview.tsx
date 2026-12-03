@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import ParticipationGift from '../components/complete/ParticipationGift'
 import PrizeResult from '../components/complete/PrizeResult'
-import { BIG_PRIZES } from '../constants/prizes'
+import StaffClaim from '../components/complete/StaffClaim'
+import { APP_PRIZES, BIG_PRIZES } from '../constants/prizes'
 import MobileScreen from '../components/layout/MobileScreen'
 import { celebrate } from '../lib/celebrate'
 
@@ -16,7 +17,7 @@ const PRIZES: [string, string][] = [
   ['pot', '분유포트기'],
   ['calendar', '2027년 탁상달력'],
   ['content', '강의 열람권 5개'],
-  ['haribo', '하리보 젤리'],
+  ['haribo', '달콤한 젤리'],
 ]
 
 const PREVIEW_TIME = new Date().toISOString()
@@ -25,6 +26,7 @@ function PrizePreview({ initial }: { initial: string }) {
   const [id, setId] = useState(PRIZES.some(([p]) => p === initial) ? initial : 'giftset')
   const [run, setRun] = useState(0)
   const [claimed, setClaimed] = useState(false)
+  const [giftClaimed, setGiftClaimed] = useState(false)
   const name = PRIZES.find(([p]) => p === id)?.[1] ?? ''
 
   useEffect(() => {
@@ -52,19 +54,31 @@ function PrizePreview({ initial }: { initial: string }) {
         ))}
       </div>
       <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, marginBottom: 10 }}>
-        <input type="checkbox" checked={claimed} onChange={(e) => setClaimed(e.target.checked)} />
+        <input type="checkbox" checked={claimed} onChange={(e) => {
+            setClaimed(e.target.checked)
+            setGiftClaimed(e.target.checked)
+          }} />
         수령 완료 상태로 보기
       </label>
       <PrizeResult
         key={`${id}-${run}-${claimed}`}
         result={{ drawNo: 0, prizeId: id, prizeName: name, drawnAt: PREVIEW_TIME, claimedAt: claimed ? PREVIEW_TIME : null, giftClaimedAt: null }}
       />
+      {!claimed && (
+        <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column' }}>
+          <StaffClaim
+            key={id}
+            inApp={APP_PRIZES.has(id)}
+            onClaim={async () => new Date().toISOString()}
+            onClaimed={() => setClaimed(true)}
+          />
+        </div>
+      )}
       <div style={{ marginTop: 16 }}>
         <ParticipationGift
-          key={`gift-${claimed}`}
-          claimedAt={claimed ? PREVIEW_TIME : null}
+          claimedAt={giftClaimed ? PREVIEW_TIME : null}
           onClaim={async () => new Date().toISOString()}
-          onClaimed={() => setClaimed(true)}
+          onClaimed={() => setGiftClaimed(true)}
         />
       </div>
       <p style={{ margin: '12px 0', color: '#7e8e99', fontSize: 12, textAlign: 'center' }}>

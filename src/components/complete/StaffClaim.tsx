@@ -6,10 +6,12 @@ interface Props {
   /** 앱 안에서 지급하는 상품(모의투자금·열람권): 확인 단계 없이 '상품 수령하기' 한 번에 처리 */
   inApp?: boolean
   onClaimed: (claimedAt: string) => void
+  /** 수령 처리 (기본: 서버 claim_prize). 미리보기에서는 서버 호출 없이 가짜 처리 */
+  onClaim?: () => Promise<string>
 }
 
 /** 결과 카드 아래: 부스에서 상품을 준 뒤 수령 완료 처리 (실수 방지용 확인 단계 포함) */
-function StaffClaim({ inApp = false, onClaimed }: Props) {
+function StaffClaim({ inApp = false, onClaimed, onClaim = claimPrize }: Props) {
   const [confirming, setConfirming] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
@@ -19,7 +21,7 @@ function StaffClaim({ inApp = false, onClaimed }: Props) {
     setBusy(true)
     setError(false)
     try {
-      onClaimed(await claimPrize())
+      onClaimed(await onClaim())
     } catch (e) {
       console.error(e)
       setError(true)
