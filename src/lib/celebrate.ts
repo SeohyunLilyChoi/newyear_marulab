@@ -9,22 +9,23 @@ export function celebrate(big: boolean) {
   const colors = big ? GOLD : BRAND
 
   // 가운데에서 한 번 크게 터짐
-  confetti({ ...base, particleCount: big ? 160 : 110, spread: 90, startVelocity: 48, origin: { y: 0.55 }, colors })
+  confetti({ ...base, particleCount: big ? 140 : 110, spread: 90, startVelocity: 48, origin: { y: 0.55 }, colors })
 
   // 양옆 아래에서 대각선으로 쏘아 올림
   const sides = () => {
-    confetti({ ...base, particleCount: big ? 60 : 40, angle: 60, spread: 60, startVelocity: 60, origin: { x: 0, y: 0.85 }, colors })
-    confetti({ ...base, particleCount: big ? 60 : 40, angle: 120, spread: 60, startVelocity: 60, origin: { x: 1, y: 0.85 }, colors })
+    confetti({ ...base, particleCount: big ? 50 : 40, angle: 60, spread: 60, startVelocity: 60, origin: { x: 0, y: 0.85 }, colors })
+    confetti({ ...base, particleCount: big ? 50 : 40, angle: 120, spread: 60, startVelocity: 60, origin: { x: 1, y: 0.85 }, colors })
   }
   window.setTimeout(sides, 180)
 
   if (big) {
-    // 대형 상품: 1.5초 동안 양옆에서 계속 뿌림
-    const end = performance.now() + 1500
+    // 대형 상품: 1.2초 동안 양옆에서 계속 뿌림
+    // 40ms 간격 고정 (requestAnimationFrame이면 120Hz 화면에서 2배로 뿌려져 너무 많았음)
+    const end = performance.now() + 1200
     const stream = () => {
-      confetti({ ...base, particleCount: 6, angle: 60, spread: 55, origin: { x: 0, y: 0.7 }, colors })
-      confetti({ ...base, particleCount: 6, angle: 120, spread: 55, origin: { x: 1, y: 0.7 }, colors })
-      if (performance.now() < end) requestAnimationFrame(stream)
+      confetti({ ...base, particleCount: 5, angle: 60, spread: 55, origin: { x: 0, y: 0.7 }, colors })
+      confetti({ ...base, particleCount: 5, angle: 120, spread: 55, origin: { x: 1, y: 0.7 }, colors })
+      if (performance.now() < end) window.setTimeout(stream, 40)
     }
     window.setTimeout(stream, 400)
   }

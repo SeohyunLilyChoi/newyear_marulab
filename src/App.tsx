@@ -1,6 +1,5 @@
 import { lazy, Suspense, useCallback, useState } from 'react'
 import LandingPage from './pages/LandingPage'
-import AppLinksPage from './pages/AppLinksPage'
 import LoadingPage from './pages/LoadingPage'
 import QuizPage from './pages/QuizPage'
 import CompletePage from './pages/CompletePage'
@@ -15,7 +14,7 @@ const quizSet = params.get('set') === 'random' ? randomQuizSet : lessonQuizSet
 const previewId = import.meta.env.DEV ? params.get('preview') : null
 const PrizePreview = import.meta.env.DEV ? lazy(() => import('./dev/PrizePreview')) : null
 
-type Screen = { name: 'landing' } | { name: 'apps' } | { name: 'loading' } | { name: 'quiz' } | { name: 'complete'; result: QuizResult }
+type Screen = { name: 'landing' } | { name: 'loading' } | { name: 'quiz' } | { name: 'complete'; result: QuizResult }
 
 function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'landing' })
@@ -38,9 +37,6 @@ function App() {
       </Suspense>
     )
   }
-  if (screen.name === 'apps') {
-    return <AppLinksPage onNext={() => go({ name: 'loading' })} />
-  }
   if (screen.name === 'loading') {
     return <LoadingPage onDone={startQuiz} />
   }
@@ -50,7 +46,7 @@ function App() {
   if (screen.name === 'complete') {
     return <CompletePage result={screen.result} />
   }
-  return <LandingPage quizSet={quizSet} onStart={() => go({ name: 'apps' })} />
+  return <LandingPage quizSet={quizSet} onStart={() => go({ name: 'loading' })} />
 }
 
 export default App

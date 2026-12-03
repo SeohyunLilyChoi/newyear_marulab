@@ -3,7 +3,7 @@ import { PRIZE_IMAGE } from '../../constants/prizes'
 import styles from './PrizeInGlass.module.css'
 
 /** 표시 순서 (특별 상품이 사이사이 나오도록) */
-const ORDER = ['giftset', 'cash', 'tumbler', 'content', 'haribo']
+const ORDER = ['giftset', 'cash', 'tumbler', 'content', 'pot', 'calendar', 'haribo']
 /** 다음 상품이 들어오는 간격. 애니메이션(3.6초)의 절반 → 항상 두 상품이 이어서 흘러감 */
 const CYCLE_MS = 1800
 

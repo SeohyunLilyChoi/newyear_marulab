@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import MobileScreen from '../components/layout/MobileScreen'
 import styles from './LoadingPage.module.css'
 
-/** 가입 안내 → 1번 문제 사이에 잠깐 보여 줄 시간 */
+/** 시작 화면 → 1번 문제 사이에 잠깐 보여 줄 시간 */
 const LOADING_MS = 2000
 
 interface Props {

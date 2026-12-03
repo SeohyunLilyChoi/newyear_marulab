@@ -54,6 +54,7 @@
   color: #fff;
 }
 
+.open:disabled,
 .cancel:disabled,
 .submit:disabled {
   opacity: 0.5;

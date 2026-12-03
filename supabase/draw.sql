@@ -3,9 +3,11 @@
 --
 -- 규칙
 --  - 이벤트: 2026-12-04 ~ 12-06, 매일 10:00~18:00 (KST), 총 24시간
---  - 대형 상품 17개(선물세트 2, 텀블러 15)는 '시간 슬롯'으로 미리 배치
+--  - 대형 상품 18개(선물세트 2, 텀블러 15, 분유포트기 1)는 '시간 슬롯'으로 미리 배치
 --    · 24시간을 17칸으로 나누고 칸마다 무작위 시각 1개 (앞쪽 몰림 방지)
 --    · 선물세트는 전반부 1개, 후반부 1개
+--    · 분유포트기는 24시간 중 무작위 시각 1개 (pot.sql 참고)
+--  - 탁상달력 15개도 수량 한정이라 같은 방식(24시간을 15칸으로 나눔)으로 배치, 카드는 일반 상품 스타일 (calendar.sql 참고)
 --    · 시각이 지나면 그 뒤 처음 뽑은 사람이 당첨 (못 가져가면 다음 사람에게 이월)
 --  - 나머지는 일반 상품(모의투자금/열람권/하리보)을 같은 비율로 무작위 지급, 수량 제한 없음
 --  - 같은 기기(device_id)는 다시 뽑아도 처음 결과를 그대로 돌려줌
@@ -46,6 +48,8 @@ revoke all on public.prizes, public.prize_slots, public.draws from anon, authent
 insert into public.prizes (id, name, kind, weight) values
   ('giftset', '릴리키위 프리미엄 4종 선물세트', 'scheduled', 0),
   ('tumbler', '스마트 UVC LED 살균 텀블러',     'scheduled', 0),
+  ('pot',     '분유포트기',                     'scheduled', 0),
+  ('calendar','2027년 탁상달력',                'scheduled', 0),
   ('cash',    '모의투자금 300만원',             'common',    1),
   ('content', '학습콘텐츠 열람권 3개',          'common',    1),
   ('haribo',  '하리보 젤리',                    'common',    1)
@@ -69,6 +73,26 @@ begin
     day_idx := floor(t / 480)::int;             -- 하루 8시간 = 480분
     insert into public.prize_slots (prize_id, release_at) values (
       case when i in (gift_a, gift_b) then 'giftset' else 'tumbler' end,
+      ('2026-12-04 10:00:00'::timestamp at time zone 'Asia/Seoul')
+        + make_interval(days => day_idx)
+        + make_interval(secs => ((t - day_idx * 480) * 60)::double precision)
+    );
+  end loop;
+  -- 분유포트기 1개: 운영 24시간 중 무작위 시각
+  t := random() * total_min;
+  day_idx := floor(t / 480)::int;
+  insert into public.prize_slots (prize_id, release_at) values (
+    'pot',
+    ('2026-12-04 10:00:00'::timestamp at time zone 'Asia/Seoul')
+      + make_interval(days => day_idx)
+      + make_interval(secs => ((t - day_idx * 480) * 60)::double precision)
+  );
+  -- 탁상달력 15개: 24시간을 15칸으로 나눠 칸마다 무작위 시각
+  for i in 0 .. 14 loop
+    t := (i + random()) * total_min / 15;
+    day_idx := floor(t / 480)::int;
+    insert into public.prize_slots (prize_id, release_at) values (
+      'calendar',
       ('2026-12-04 10:00:00'::timestamp at time zone 'Asia/Seoul')
         + make_interval(days => day_idx)
         + make_interval(secs => ((t - day_idx * 480) * 60)::double precision)

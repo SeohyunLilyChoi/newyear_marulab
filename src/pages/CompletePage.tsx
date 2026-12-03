@@ -6,7 +6,7 @@ import BottomButton from '../components/common/BottomButton'
 import PrizeInGlass from '../components/complete/PrizeInGlass'
 import PrizeResult from '../components/complete/PrizeResult'
 import StaffClaim from '../components/complete/StaffClaim'
-import { BIG_PRIZES } from '../constants/prizes'
+import { APP_PRIZES, BIG_PRIZES } from '../constants/prizes'
 import MobileScreen from '../components/layout/MobileScreen'
 import { celebrate } from '../lib/celebrate'
 import { drawPrize, getMyDraw, type DrawResult } from '../lib/draw'
@@ -104,7 +104,7 @@ function CompletePage({ result }: Props) {
         {draw ? (
           <>
             <PrizeResult result={draw} />
-            {!draw.claimedAt && <StaffClaim onClaimed={(claimedAt) => setDraw({ ...draw, claimedAt })} />}
+            {!draw.claimedAt && <StaffClaim inApp={APP_PRIZES.has(draw.prizeId)} onClaimed={(claimedAt) => setDraw({ ...draw, claimedAt })} />}
           </>
         ) : drawing ? (
           <div className={styles.machineDrawing} role="status" aria-label="상품을 뽑고 있어요">

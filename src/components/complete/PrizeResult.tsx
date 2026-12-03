@@ -56,14 +56,18 @@ function PrizeResult({ result }: Props) {
         당첨번호 <strong>#{result.drawNo}</strong> · {time}
       </p>
       {claimed ? (
-        <p className={styles.guideDone}>{formatTime(result.claimedAt!)} 지급 완료</p>
+        <p className={styles.guideDone}>{formatTime(result.claimedAt!)} 수령 완료</p>
       ) : (
-        <p className={styles.guide}>부스에서 이 화면을 보여주세요</p>
+        <p className={styles.guide}>
+          새해준비상점 전용 이벤트 상품입니다.
+          <br />
+          킨텍스 제2전시장 6홀에서 마루랩 부스를 찾아 상품을 수령하세요!
+        </p>
       )}
 
       {claimed && (
-        <div className={styles.stamps} aria-label="지급 완료, 이미 참여했어요">
-          <span className={styles.stampMain}>지급 완료</span>
+        <div className={styles.stamps} aria-label="수령 완료, 이미 참여했어요">
+          <span className={styles.stampMain}>수령 완료</span>
           <span className={styles.stampSub}>이미 참여했어요</span>
         </div>
       )}

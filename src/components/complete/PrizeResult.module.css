@@ -233,8 +233,10 @@
 
 .guide {
   margin-top: 8px;
-  padding: 8px 14px;
-  border-radius: 999px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  line-height: 20px;
+  word-break: keep-all;
   background: var(--color-bg-blue);
   color: var(--color-primary);
   font-size: 13px;

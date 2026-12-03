@@ -12,6 +12,8 @@ import { celebrate } from '../lib/celebrate'
 const PRIZES: [string, string][] = [
   ['giftset', '릴리키위 프리미엄 4종 선물세트'],
   ['tumbler', '스마트 UVC LED 살균 텀블러'],
+  ['pot', '분유포트기'],
+  ['calendar', '2027년 탁상달력'],
   ['cash', '모의투자금 300만원'],
   ['content', '학습콘텐츠 열람권 3개'],
   ['haribo', '하리보 젤리'],
@@ -51,7 +53,7 @@ function PrizePreview({ initial }: { initial: string }) {
       </div>
       <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, marginBottom: 10 }}>
         <input type="checkbox" checked={claimed} onChange={(e) => setClaimed(e.target.checked)} />
-        지급 완료 상태로 보기
+        수령 완료 상태로 보기
       </label>
       <PrizeResult
         key={`${id}-${run}-${claimed}`}
