@@ -4,6 +4,8 @@ import marulabWorldLogo from '../assets/store/marulab-world-logo.png'
 export interface AppLinkGroup {
   /** 카드 상단 문구 */
   title: string
+  /** 문구 앞 아이콘 (이모지) */
+  icon: string
   logo: string
   logoAlt: string
   /** 카드 레이아웃 변형 (로고 크기·크롭, 간격) */
@@ -12,10 +14,11 @@ export interface AppLinkGroup {
   googlePlay: string
 }
 
-/** 완료 페이지 앱 카드 (위에서부터 순서대로 표시) */
+/** 가입 안내 페이지 앱 카드 (위에서부터 순서대로 표시) */
 export const APP_LINK_GROUPS: AppLinkGroup[] = [
   {
     title: '경제·투자공부, 새해에도 꾸준히 하고 싶다면?',
+    icon: '💰',
     logo: marulabLogo,
     logoAlt: '마루랩',
     variant: 'marulab',
@@ -26,6 +29,7 @@ export const APP_LINK_GROUPS: AppLinkGroup[] = [
   },
   {
     title: '게임으로 쉽고 재미있게 투자연습 하고 싶다면?',
+    icon: '🎮',
     logo: marulabWorldLogo,
     logoAlt: '마루랩월드',
     variant: 'world',

@@ -27,9 +27,9 @@ function AppLinksPage({ onNext }: Props) {
     >
       <div className={styles.body}>
         <h1 className={styles.title}>
-          퀴즈를 풀기 전에
+          <span className={styles.highlight}>마루랩 가입</span>하고 퀴즈 풀면
           <br />
-          마루랩에 가입해 보세요
+          랜덤 선물 드려요
         </h1>
         <AppLinkCards />
       </div>

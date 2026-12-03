@@ -13,7 +13,12 @@ function AppLinkCards() {
           className={`${styles.appCard} ${styles[group.variant]}`}
           aria-label={`${group.logoAlt} 앱 다운로드`}
         >
-          <p className={styles.appTitle}>{group.title}</p>
+          <p className={styles.appTitle}>
+            <span className={styles.appIcon} aria-hidden="true">
+              {group.icon}
+            </span>
+            {group.title}
+          </p>
           <div className={styles.appLogo}>
             <img src={group.logo} alt={group.logoAlt} />
           </div>

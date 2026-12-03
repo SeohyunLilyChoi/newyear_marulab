@@ -35,3 +35,11 @@
   font-weight: 700;
   line-height: 30px;
 }
+
+/* '마루랩 가입' 강조: 글자에 가로 그라데이션 */
+.highlight {
+  background: linear-gradient(to right, #0059ff, #37b0ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
