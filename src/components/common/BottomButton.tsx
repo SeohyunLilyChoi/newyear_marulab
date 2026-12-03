@@ -35,7 +35,8 @@ function BottomButton({ label, onClick, disabled, transparent, className }: Prop
 
   return (
     <div className={barClass}>
-      <button type="button" className={styles.button} onClick={handleClick} disabled={disabled}>
+      {/* key={label}: 문구가 바뀌면 새 버튼으로 교체 → iOS Safari에서 sticky 안 글자가 안 바뀌어 보이는 문제 방지 */}
+      <button key={label} type="button" className={styles.button} onClick={handleClick} disabled={disabled}>
         {label}
       </button>
     </div>

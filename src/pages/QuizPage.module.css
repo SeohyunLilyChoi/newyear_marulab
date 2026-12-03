@@ -19,6 +19,11 @@
 
 /* 해설 + 하단 버튼을 한 덩어리로 화면 아래에 고정.
    화면이 작으면 보기 위로 겹쳐(앞에) 보이고, 큰 화면에서는 전처럼 버튼 바로 위에 붙음 */
+/* 바깥 footer만 sticky. 안쪽 버튼 바까지 sticky면 iOS Safari에서 글자 갱신이 안 그려짐 */
+.footer .buttonBar {
+  position: static;
+}
+
 .footer {
   position: sticky;
   bottom: 0;

@@ -97,15 +97,16 @@ function QuizPage({ quizSet, onFinish }: Props) {
 
   let button
   if (phase === 'answering') {
-    button = <BottomButton label="정답 확인" onClick={handleCheck} disabled={selected === null} />
+    button = <BottomButton label="정답 확인" onClick={handleCheck} disabled={selected === null} className={styles.buttonBar} />
   } else if (phase === 'wrong') {
-    button = <BottomButton label="다시 풀기" onClick={handleRetry} />
+    button = <BottomButton label="다시 풀기" onClick={handleRetry} className={styles.buttonBar} />
   } else {
     button = (
       <BottomButton
         label={isLast ? quizSet.finishLabel : '다음 문제'}
         onClick={handleNext}
         disabled={finishing !== 'idle'}
+        className={styles.buttonBar}
       />
     )
   }
