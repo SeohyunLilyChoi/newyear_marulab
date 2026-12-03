@@ -1,16 +1,24 @@
+import cashImg from '../../assets/prizes/cash.png'
+import contentImg from '../../assets/prizes/content.png'
+import giftsetImg from '../../assets/prizes/giftset.png'
+import hariboImg from '../../assets/prizes/haribo.png'
+import tumblerImg from '../../assets/prizes/tumbler.png'
 import type { DrawResult } from '../../lib/draw'
 import styles from './PrizeResult.module.css'
 
-const PRIZE_ICON: Record<string, string> = {
-  giftset: '🎁',
-  tumbler: '🥤',
-  cash: '💰',
-  content: '📚',
-  haribo: '🍬',
+/** 상품 이미지 (140px 영역에 맞춤). 이미지가 없는 상품은 이모지 */
+const PRIZE_IMAGE: Record<string, string> = {
+  giftset: giftsetImg,
+  tumbler: tumblerImg,
+  cash: cashImg,
+  content: contentImg,
+  haribo: hariboImg,
 }
 
+const PRIZE_EMOJI: Record<string, string> = {}
+
 /** 대형 상품: 강조 표시 */
-const BIG_PRIZES = new Set(['giftset', 'tumbler'])
+export const BIG_PRIZES = new Set(['giftset', 'tumbler'])
 
 interface Props {
   result: DrawResult
@@ -28,9 +36,28 @@ function PrizeResult({ result }: Props) {
 
   return (
     <section className={big ? `${styles.card} ${styles.big}` : styles.card} aria-live="polite">
-      <p className={styles.label}>{big ? '축하해요! 특별 상품 당첨' : '당첨 상품'}</p>
-      <div className={styles.icon} aria-hidden="true">
-        {PRIZE_ICON[result.prizeId] ?? '🎉'}
+      <span className={styles.shine} aria-hidden="true" />
+      <p className={styles.label}>{big ? '✨ 축하해요! 특별 상품 당첨 ✨' : '당첨 상품'}</p>
+      <div className={styles.visual}>
+        {/* 후광·반짝이: 특별 상품은 금색, 일반 상품은 블루톤 (.big 여부로 색 전환) */}
+        <span className={styles.rays} aria-hidden="true" />
+        <span className={`${styles.sparkle} ${styles.s1}`} aria-hidden="true">✦</span>
+        <span className={`${styles.sparkle} ${styles.s2}`} aria-hidden="true">✦</span>
+        <span className={`${styles.sparkle} ${styles.s3}`} aria-hidden="true">✦</span>
+        <span className={`${styles.sparkle} ${styles.s4}`} aria-hidden="true">✦</span>
+        {PRIZE_IMAGE[result.prizeId] ? (
+          <img
+            className={result.prizeId === 'content' ? `${styles.image} ${styles.imageWide}` : styles.image}
+            src={PRIZE_IMAGE[result.prizeId]}
+            alt=""
+            width={140}
+            height={140}
+          />
+        ) : (
+          <div className={styles.icon} aria-hidden="true">
+            {PRIZE_EMOJI[result.prizeId] ?? '🎉'}
+          </div>
+        )}
       </div>
       <p className={styles.name}>{result.prizeName}</p>
       <p className={styles.meta}>

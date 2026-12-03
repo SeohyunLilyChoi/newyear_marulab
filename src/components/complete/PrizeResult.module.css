@@ -1,21 +1,186 @@
 .card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
   padding: 24px 20px;
   border-radius: 20px;
-  background: #fff;
+  background: linear-gradient(to bottom, #eef7ff, #fff 60%);
   box-shadow: 0 10px 30px 0 rgba(193, 205, 222, 0.4);
   text-align: center;
-  animation: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  animation: pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 
 .big {
-  background: linear-gradient(to bottom, #fff6dc, #fff);
+  background: linear-gradient(to bottom, #fff3cc, #fffaf0 60%, #fff);
   box-shadow:
     0 0 0 2px #ffcf4a inset,
     0 10px 30px 0 rgba(255, 196, 0, 0.3);
+  animation:
+    pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both,
+    glow 1.8s ease-in-out 0.6s infinite;
+}
+
+/* 금색 테두리 빛이 숨 쉬듯 밝아졌다 어두워짐 */
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px #ffcf4a inset,
+      0 10px 30px 0 rgba(255, 196, 0, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px #ffb800 inset,
+      0 0 36px 6px rgba(255, 190, 0, 0.55);
+  }
+}
+
+/* 카드를 사선으로 훑고 지나가는 반짝임 */
+.shine {
+  position: absolute;
+  top: -20%;
+  left: -60%;
+  z-index: 1;
+  width: 45%;
+  height: 140%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  animation: shine 2.6s ease-in-out 0.8s infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -60%;
+  }
+  45%,
+  100% {
+    left: 130%;
+  }
+}
+
+/* 상품 이미지 영역: 뒤에 금빛 후광 + 주변 반짝이 */
+.visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rays {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220px;
+  height: 220px;
+  margin: -110px 0 0 -110px;
+  border-radius: 50%;
+  /* 일반 상품: 연한 블루 후광 */
+  background: radial-gradient(
+    circle,
+    rgba(214, 238, 255, 0.95) 0%,
+    rgba(120, 196, 255, 0.45) 30%,
+    rgba(55, 176, 255, 0.16) 52%,
+    rgba(55, 176, 255, 0) 70%
+  );
+  filter: blur(4px);
+  animation: halo 2.4s ease-in-out infinite;
+}
+
+/* 특별 상품: 가운데 밝은 금빛 → 바깥으로 투명하게 퍼지는 후광 */
+.big .rays {
+  background: radial-gradient(
+    circle,
+    rgba(255, 236, 150, 0.95) 0%,
+    rgba(255, 205, 60, 0.55) 30%,
+    rgba(255, 190, 40, 0.2) 52%,
+    rgba(255, 190, 40, 0) 70%
+  );
+}
+
+/* 후광이 숨 쉬듯 커졌다 작아짐 */
+@keyframes halo {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* 열람권 이미지는 가로로 길고(4:3) 여백이 많아 다른 상품보다 작아 보임 → 200×150으로 키움 */
+.image.imageWide {
+  width: 200px;
+  height: 150px;
+}
+
+.image,
+.icon {
+  position: relative;
+  filter: drop-shadow(0 6px 14px rgba(0, 120, 255, 0.18));
+}
+
+.big .image,
+.big .icon {
+  filter: drop-shadow(0 6px 14px rgba(255, 170, 0, 0.35));
+}
+
+.sparkle {
+  position: absolute;
+  color: #37b0ff;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(120, 200, 255, 0.9);
+  animation: twinkle 1.4s ease-in-out infinite;
+}
+
+.big .sparkle {
+  color: #ffb800;
+  text-shadow: 0 0 8px rgba(255, 210, 80, 0.9);
+}
+
+.s1 {
+  top: 2px;
+  left: -22px;
+  font-size: 22px;
+}
+
+.s2 {
+  top: 18px;
+  right: -26px;
+  font-size: 16px;
+  animation-delay: 0.35s;
+}
+
+.s3 {
+  bottom: 14px;
+  left: -30px;
+  font-size: 14px;
+  animation-delay: 0.7s;
+}
+
+.s4 {
+  right: -16px;
+  bottom: 0;
+  font-size: 24px;
+  animation-delay: 1.05s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.6) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
 }
 
 .label {
@@ -25,12 +190,26 @@
 }
 
 .big .label {
-  color: #d98a00;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffb800, #ffd95a, #ffb800);
+  color: #5a3a00;
+  font-size: 14px;
+  font-weight: 800;
 }
 
 .icon {
   font-size: 56px;
   line-height: 1.1;
+  animation: icon-bounce 1s ease-out 0.45s both;
+}
+
+.image {
+  display: block;
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  animation: icon-bounce 1s ease-out 0.45s both;
 }
 
 .name {
@@ -63,18 +242,47 @@
 }
 
 @keyframes pop {
-  from {
+  0% {
     opacity: 0;
-    transform: scale(0.85);
+    transform: scale(0.5);
   }
-  to {
+  60% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
     opacity: 1;
     transform: none;
   }
 }
 
+/* 카드가 뜬 뒤 상품 아이콘이 통통 튐 */
+@keyframes icon-bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  20% {
+    transform: translateY(-14px) rotate(-8deg);
+  }
+  40% {
+    transform: translateY(0) rotate(0);
+  }
+  55% {
+    transform: translateY(-6px) rotate(6deg);
+  }
+  70% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .card {
+  .card,
+  .icon,
+  .image,
+  .shine,
+  .rays,
+  .sparkle {
     animation: none;
   }
 }

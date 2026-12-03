@@ -1,5 +1,4 @@
-/* 퀴즈 화면이 사라진 뒤 부드럽게 나타남
-   transform을 쓰면 하단 fixed 버튼이 화면이 아닌 이 요소 기준으로 붙어서 opacity만 사용 */
+/* 퀴즈 화면이 사라진 뒤 부드럽게 나타남 (opacity만) */
 .enter {
   animation: fade-in 0.4s ease both;
 }
@@ -140,9 +139,9 @@
   flex: 1;
 }
 
-/* fixed 버튼 바(보이는 높이 약 98px)만큼 아래 여백 확보 */
+/* 끝까지 스크롤하면 기계 아랫단이 그라데이션 투명 구간(위 20px)에 닿도록 */
 .withBar {
-  padding-bottom: 126px;
+  padding-bottom: 70px;
 }
 
 /* 대기: 312×407, 아랫부분은 버튼 뒤 그라데이션에 살짝 가려짐 */
@@ -188,17 +187,28 @@
   max-width: none;
 }
 
-/* Figma basic_button_02: 높이 188, 11%→61% 구간에서 흰색으로
-   모바일 브라우저 주소창이 접히거나 스크롤해도 사라지지 않게 화면 하단에 fixed */
+/* 문서 전체가 아니라 본문만 스크롤 → iOS Safari 툴바가 접혔다 펴지며 하단 버튼을 밀어내는 문제 방지 */
+.scrollLayout {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.scrollLayout > main {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Figma basic_button_02: 높이 188, 11%→61% 구간에서 흰색으로.
+   위쪽 90px은 본문(뽑기 기계) 위에 겹쳐 그라데이션으로 덮음 */
 .enter .drawBar {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  position: relative;
   z-index: 2;
-  max-width: 480px;
+  flex-shrink: 0;
   height: 188px;
-  margin: 0 auto;
+  margin-top: -90px;
   align-items: flex-end;
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 11.328%, #fff 60.957%);
   pointer-events: none;

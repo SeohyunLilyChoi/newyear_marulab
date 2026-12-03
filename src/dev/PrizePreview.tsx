@@ -1,0 +1,58 @@
+import { useEffect, useState } from 'react'
+import PrizeResult, { BIG_PRIZES } from '../components/complete/PrizeResult'
+import MobileScreen from '../components/layout/MobileScreen'
+import { celebrate } from '../lib/celebrate'
+
+/**
+ * 개발 전용: 결과 카드 미리보기 (http://localhost:5173/?preview=giftset)
+ * import.meta.env.DEV 일 때만 App에서 렌더 → 배포 빌드에는 포함되지 않음
+ * (배포 사이트에서 가짜 당첨 화면을 띄울 수 없게)
+ */
+const PRIZES: [string, string][] = [
+  ['giftset', '릴리키위 프리미엄 4종 선물세트'],
+  ['tumbler', '스마트 UVC LED 살균 텀블러'],
+  ['cash', '모의투자금 300만원'],
+  ['content', '학습콘텐츠 열람권 3개'],
+  ['haribo', '하리보 젤리'],
+]
+
+const PREVIEW_TIME = new Date().toISOString()
+
+function PrizePreview({ initial }: { initial: string }) {
+  const [id, setId] = useState(PRIZES.some(([p]) => p === initial) ? initial : 'giftset')
+  const [run, setRun] = useState(0)
+  const name = PRIZES.find(([p]) => p === id)?.[1] ?? ''
+
+  useEffect(() => {
+    celebrate(BIG_PRIZES.has(id))
+  }, [id, run])
+
+  return (
+    <MobileScreen>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, padding: '16px 0' }}>
+        {PRIZES.map(([p, label]) => (
+          <button
+            key={p}
+            type="button"
+            onClick={() => (p === id ? setRun(run + 1) : setId(p))}
+            style={{
+              padding: '6px 10px',
+              borderRadius: 8,
+              background: p === id ? '#009bff' : '#eef1f4',
+              color: p === id ? '#fff' : '#333',
+              fontSize: 12,
+            }}
+          >
+            {label.split(' ')[0]}
+          </button>
+        ))}
+      </div>
+      <PrizeResult key={`${id}-${run}`} result={{ drawNo: 0, prizeId: id, prizeName: name, drawnAt: PREVIEW_TIME }} />
+      <p style={{ margin: '12px 0', color: '#7e8e99', fontSize: 12, textAlign: 'center' }}>
+        개발용 미리보기 · 같은 버튼을 다시 누르면 효과 재생
+      </p>
+    </MobileScreen>
+  )
+}
+
+export default PrizePreview

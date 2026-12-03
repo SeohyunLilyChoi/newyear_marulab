@@ -3,8 +3,9 @@ import robot from '../assets/quiz/character-robot.png'
 import gacha from '../assets/quiz/gacha-machine.png'
 import gachaGif from '../assets/quiz/gacha-machine.gif'
 import BottomButton from '../components/common/BottomButton'
-import PrizeResult from '../components/complete/PrizeResult'
+import PrizeResult, { BIG_PRIZES } from '../components/complete/PrizeResult'
 import MobileScreen from '../components/layout/MobileScreen'
+import { celebrate } from '../lib/celebrate'
 import { drawPrize, type DrawResult } from '../lib/draw'
 import type { QuizResult } from '../types/quiz'
 import styles from './CompletePage.module.css'
@@ -31,6 +32,7 @@ function CompletePage({ result }: Props) {
       // 뽑기 GIF(0.9초 반복)가 두 번 돌 만큼은 보여 줌
       const [res] = await Promise.all([drawPrize(), new Promise((r) => setTimeout(r, DRAW_MIN_MS))])
       setDraw(res)
+      celebrate(BIG_PRIZES.has(res.prizeId))
     } catch (e) {
       console.error(e)
       setError(true)
@@ -41,7 +43,7 @@ function CompletePage({ result }: Props) {
 
   return (
     <MobileScreen
-      className={styles.enter}
+      className={`${styles.enter} ${styles.scrollLayout}`}
       footer={
         !showDrawButton ? undefined : (
           <BottomButton label="랜덤 상품 뽑기" onClick={handleDraw} className={styles.drawBar} />
