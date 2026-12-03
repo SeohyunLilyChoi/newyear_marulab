@@ -46,7 +46,7 @@ revoke all on public.prizes, public.prize_slots, public.draws from anon, authent
 insert into public.prizes (id, name, kind, weight) values
   ('giftset', '릴리키위 프리미엄 4종 선물세트', 'scheduled', 0),
   ('tumbler', '스마트 UVC LED 살균 텀블러',     'scheduled', 0),
-  ('cash',    '모의투자금 100만원',             'common',    1),
+  ('cash',    '모의투자금 300만원',             'common',    1),
   ('content', '학습콘텐츠 열람권 3개',          'common',    1),
   ('haribo',  '하리보 젤리',                    'common',    1)
 on conflict (id) do update set name = excluded.name, kind = excluded.kind, weight = excluded.weight;

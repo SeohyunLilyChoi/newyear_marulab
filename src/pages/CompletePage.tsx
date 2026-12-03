@@ -22,6 +22,8 @@ function CompletePage({ result }: Props) {
   const [drawing, setDrawing] = useState(false)
   const [error, setError] = useState(false)
 
+  const showDrawButton = !draw && !drawing
+
   const handleDraw = async () => {
     setDrawing(true)
     setError(false)
@@ -41,12 +43,12 @@ function CompletePage({ result }: Props) {
     <MobileScreen
       className={styles.enter}
       footer={
-        draw || drawing ? undefined : (
+        !showDrawButton ? undefined : (
           <BottomButton label="랜덤 상품 뽑기" onClick={handleDraw} className={styles.drawBar} />
         )
       }
     >
-      <div className={styles.body}>
+      <div className={showDrawButton ? `${styles.body} ${styles.withBar}` : styles.body}>
         <section className={styles.hero}>
           <div className={styles.robot}>
             <div className={styles.robotCrop}>

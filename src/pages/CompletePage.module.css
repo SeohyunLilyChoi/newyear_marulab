@@ -1,4 +1,5 @@
-/* 퀴즈 화면이 사라진 뒤 부드럽게 나타남 */
+/* 퀴즈 화면이 사라진 뒤 부드럽게 나타남
+   transform을 쓰면 하단 fixed 버튼이 화면이 아닌 이 요소 기준으로 붙어서 opacity만 사용 */
 .enter {
   animation: fade-in 0.4s ease both;
 }
@@ -6,11 +7,9 @@
 @keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
@@ -141,6 +140,11 @@
   flex: 1;
 }
 
+/* fixed 버튼 바(보이는 높이 약 98px)만큼 아래 여백 확보 */
+.withBar {
+  padding-bottom: 126px;
+}
+
 /* 대기: 312×407, 아랫부분은 버튼 뒤 그라데이션에 살짝 가려짐 */
 .machineIdle {
   flex-shrink: 0;
@@ -184,16 +188,23 @@
   max-width: none;
 }
 
-/* Figma basic_button_02: 높이 188, 11%→61% 구간에서 흰색으로 */
-.drawBar {
+/* Figma basic_button_02: 높이 188, 11%→61% 구간에서 흰색으로
+   모바일 브라우저 주소창이 접히거나 스크롤해도 사라지지 않게 화면 하단에 fixed */
+.enter .drawBar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  max-width: 480px;
   height: 188px;
-  margin-top: -90px;
+  margin: 0 auto;
   align-items: flex-end;
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 11.328%, #fff 60.957%);
   pointer-events: none;
 }
 
-.drawBar button {
+.enter .drawBar button {
   pointer-events: auto;
 }
 
