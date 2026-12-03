@@ -76,7 +76,7 @@ const yearEndTaxQuizzes: Quiz[] = [
 ]
 
 const title = '13월의 월급,\n연말정산 퀴즈'
-const description = '기본 개념 퀴즈 풀고 미리 준비해요!'
+const description = '마루랩에서 기본 개념 퀴즈 풀고 미리 준비해요!'
 
 export const lessonQuizSet: QuizSet = {
   title,

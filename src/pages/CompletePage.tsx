@@ -1,8 +1,5 @@
 import robot from '../assets/quiz/character-robot.png'
-import appleIcon from '../assets/store/apple.svg'
-import androidIcon from '../assets/store/android.svg'
 import MobileScreen from '../components/layout/MobileScreen'
-import { APP_LINK_GROUPS } from '../constants/links'
 import type { QuizResult } from '../types/quiz'
 import styles from './CompletePage.module.css'
 
@@ -47,29 +44,6 @@ function CompletePage({ result }: Props) {
             </div>
           </div>
         </section>
-
-        {APP_LINK_GROUPS.map((group) => (
-          <section
-            key={group.logoAlt}
-            className={`${styles.appCard} ${styles[group.variant]}`}
-            aria-label={`${group.logoAlt} 앱 다운로드`}
-          >
-            <p className={styles.appTitle}>{group.title}</p>
-            <div className={styles.appLogo}>
-              <img src={group.logo} alt={group.logoAlt} />
-            </div>
-            <div className={styles.storeButtons}>
-              <a className={styles.storeButton} href={group.appStore} target="_blank" rel="noopener noreferrer">
-                <img src={appleIcon} alt="" width={14} height={16} />
-                App Store
-              </a>
-              <a className={styles.storeButton} href={group.googlePlay} target="_blank" rel="noopener noreferrer">
-                <img src={androidIcon} alt="" width={14} height={17} />
-                Google Play
-              </a>
-            </div>
-          </section>
-        ))}
       </div>
     </MobileScreen>
   )

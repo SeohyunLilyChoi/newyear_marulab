@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import LandingPage from './pages/LandingPage'
+import AppLinksPage from './pages/AppLinksPage'
 import QuizPage from './pages/QuizPage'
 import CompletePage from './pages/CompletePage'
 import { lessonQuizSet, randomQuizSet } from './data/quizzes'
@@ -9,7 +10,7 @@ import type { QuizResult } from './types/quiz'
 const params = new URLSearchParams(window.location.search)
 const quizSet = params.get('set') === 'random' ? randomQuizSet : lessonQuizSet
 
-type Screen = { name: 'landing' } | { name: 'quiz' } | { name: 'complete'; result: QuizResult }
+type Screen = { name: 'landing' } | { name: 'apps' } | { name: 'quiz' } | { name: 'complete'; result: QuizResult }
 
 function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'landing' })
@@ -20,13 +21,16 @@ function App() {
     window.scrollTo(0, 0)
   }
 
+  if (screen.name === 'apps') {
+    return <AppLinksPage onNext={() => go({ name: 'quiz' })} />
+  }
   if (screen.name === 'quiz') {
     return <QuizPage quizSet={quizSet} onFinish={(result) => go({ name: 'complete', result })} />
   }
   if (screen.name === 'complete') {
     return <CompletePage result={screen.result} />
   }
-  return <LandingPage quizSet={quizSet} onStart={() => go({ name: 'quiz' })} />
+  return <LandingPage quizSet={quizSet} onStart={() => go({ name: 'apps' })} />
 }
 
 export default App
