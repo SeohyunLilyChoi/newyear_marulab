@@ -15,6 +15,8 @@ function LandingPage({ quizSet, onStart }: Props) {
   return (
     <MobileScreen
       className={styles.screen}
+      close="overlay"
+      closeTone="light"
       footer={<BottomButton label="퀴즈 시작하기" onClick={onStart} transparent />}
     >
       <div className={styles.intro}>

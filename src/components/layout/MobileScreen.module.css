@@ -14,3 +14,42 @@
   flex-direction: column;
   padding: 0 20px;
 }
+
+/* ---------- 우측 상단 닫기(X) ---------- */
+.screen {
+  position: relative;
+}
+
+.topBar {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  height: 52px;
+  padding: 8px 10px 0; /* 버튼 44px 안 아이콘 24px → 아이콘 오른쪽 끝이 본문 20px 여백과 맞음 */
+}
+
+.topOverlay {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 10;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: #1a1a1a;
+  touch-action: manipulation;
+}
+
+.closeLight {
+  color: #fff;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.35));
+}
+
+.close:active {
+  opacity: 0.6;
+}

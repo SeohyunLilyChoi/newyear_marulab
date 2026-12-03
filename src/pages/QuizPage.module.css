@@ -1,6 +1,6 @@
 .progress {
-  /* 헤더 없이 화면 위 여백 */
-  margin-top: 32px;
+  /* 위쪽 닫기(X) 줄 52px 아래 */
+  margin-top: 4px;
 }
 
 .question {

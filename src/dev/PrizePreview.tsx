@@ -34,7 +34,7 @@ function PrizePreview({ initial }: { initial: string }) {
   }, [id, run])
 
   return (
-    <MobileScreen>
+    <MobileScreen close="none">
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, padding: '16px 0' }}>
         {PRIZES.map(([p, label]) => (
           <button

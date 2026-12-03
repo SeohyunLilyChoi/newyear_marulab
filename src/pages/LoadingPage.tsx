@@ -17,7 +17,7 @@ function LoadingPage({ onDone }: Props) {
   }, [onDone])
 
   return (
-    <MobileScreen className={styles.screen}>
+    <MobileScreen className={styles.screen} close="overlay">
       <div className={styles.center} role="status" aria-live="polite">
         <div className={styles.dots} aria-hidden="true">
           <span />
