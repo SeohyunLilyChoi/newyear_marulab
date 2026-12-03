@@ -5,6 +5,8 @@ export interface DrawResult {
   prizeId: string
   prizeName: string
   drawnAt: string
+  /** 직원이 지급 완료 처리한 시각 (없으면 null) */
+  claimedAt: string | null
 }
 
 const DEVICE_KEY = 'marulab-yearend-device-id'
@@ -34,5 +36,35 @@ export async function drawPrize(): Promise<DrawResult> {
   if (error) throw error
   const row = Array.isArray(data) ? data[0] : data
   if (!row) throw new Error('뽑기 결과가 비어 있어요')
-  return { drawNo: row.draw_no, prizeId: row.prize_id, prizeName: row.prize_name, drawnAt: row.drawn_at }
+  // draw_prize는 지급 여부를 주지 않으므로 이미 뽑은 기기면 조회로 보충
+  const mine = await getMyDraw().catch(() => null)
+  return {
+    drawNo: row.draw_no,
+    prizeId: row.prize_id,
+    prizeName: row.prize_name,
+    drawnAt: row.drawn_at,
+    claimedAt: mine?.claimedAt ?? null,
+  }
+}
+
+/** 이 기기의 뽑기 결과 조회 (새로 뽑지 않음). 아직 안 뽑았으면 null */
+export async function getMyDraw(): Promise<DrawResult | null> {
+  const { data, error } = await supabase.rpc('get_my_draw', { p_device_id: getDeviceId() })
+  if (error) throw error
+  const row = Array.isArray(data) ? data[0] : data
+  if (!row) return null
+  return {
+    drawNo: row.draw_no,
+    prizeId: row.prize_id,
+    prizeName: row.prize_name,
+    drawnAt: row.drawn_at,
+    claimedAt: row.claimed_at,
+  }
+}
+
+/** 지급 완료 처리. 성공하면 완료 시각 */
+export async function claimPrize(): Promise<string> {
+  const { data, error } = await supabase.rpc('claim_prize', { p_device_id: getDeviceId() })
+  if (error) throw error
+  return data as string
 }

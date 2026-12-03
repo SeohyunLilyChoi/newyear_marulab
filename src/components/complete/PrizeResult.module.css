@@ -276,13 +276,95 @@
   }
 }
 
+/* ---------- 지급 완료 ---------- */
+.claimed {
+  background: #f3f4f6;
+  box-shadow: 0 0 0 1px #e3e6ea inset;
+  animation: none;
+}
+
+/* 내용은 흐리게, 반짝임 효과는 끔 */
+.claimed > :not(.stamps) {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.claimed .shine,
+.claimed .rays,
+.claimed .sparkle {
+  display: none;
+}
+
+.claimed .image,
+.claimed .icon {
+  animation: none;
+}
+
+.guideDone {
+  margin-top: 8px;
+  color: var(--color-blue-gray);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.stamps {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.stampMain,
+.stampSub {
+  border: 4px double #e5484d;
+  border-radius: 12px;
+  color: #e5484d;
+  font-weight: 900;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.55);
+  mix-blend-mode: multiply;
+  animation: stamp 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.stampMain {
+  padding: 12px 22px;
+  font-size: 40px;
+  letter-spacing: 4px;
+  transform: rotate(-12deg);
+}
+
+.stampSub {
+  padding: 8px 14px;
+  font-size: 18px;
+  transform: rotate(-6deg);
+  animation-delay: 0.15s;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 2.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card,
   .icon,
   .image,
   .shine,
   .rays,
-  .sparkle {
+  .sparkle,
+  .stampMain,
+  .stampSub {
     animation: none;
   }
 }

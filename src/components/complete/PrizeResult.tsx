@@ -8,18 +8,26 @@ interface Props {
   result: DrawResult
 }
 
-function PrizeResult({ result }: Props) {
-  const big = BIG_PRIZES.has(result.prizeId)
-  const time = new Date(result.drawnAt).toLocaleString('ko-KR', {
+function formatTime(iso: string) {
+  return new Date(iso).toLocaleString('ko-KR', {
     month: 'numeric',
     day: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
     timeZone: 'Asia/Seoul',
   })
+}
+
+function PrizeResult({ result }: Props) {
+  const big = BIG_PRIZES.has(result.prizeId)
+  const claimed = result.claimedAt !== null
+  const time = formatTime(result.drawnAt)
 
   return (
-    <section className={big ? `${styles.card} ${styles.big}` : styles.card} aria-live="polite">
+    <section
+      className={[styles.card, big && styles.big, claimed && styles.claimed].filter(Boolean).join(' ')}
+      aria-live="polite"
+    >
       <span className={styles.shine} aria-hidden="true" />
       <p className={styles.label}>{big ? '✨ 축하해요! 특별 상품 당첨 ✨' : '당첨 상품'}</p>
       <div className={styles.visual}>
@@ -47,7 +55,18 @@ function PrizeResult({ result }: Props) {
       <p className={styles.meta}>
         당첨번호 <strong>#{result.drawNo}</strong> · {time}
       </p>
-      <p className={styles.guide}>부스에서 이 화면을 보여주세요</p>
+      {claimed ? (
+        <p className={styles.guideDone}>{formatTime(result.claimedAt!)} 지급 완료</p>
+      ) : (
+        <p className={styles.guide}>부스에서 이 화면을 보여주세요</p>
+      )}
+
+      {claimed && (
+        <div className={styles.stamps} aria-label="지급 완료, 이미 참여했어요">
+          <span className={styles.stampMain}>지급 완료</span>
+          <span className={styles.stampSub}>이미 참여했어요</span>
+        </div>
+      )}
     </section>
   )
 }

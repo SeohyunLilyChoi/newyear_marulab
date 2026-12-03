@@ -22,6 +22,7 @@ const PREVIEW_TIME = new Date().toISOString()
 function PrizePreview({ initial }: { initial: string }) {
   const [id, setId] = useState(PRIZES.some(([p]) => p === initial) ? initial : 'giftset')
   const [run, setRun] = useState(0)
+  const [claimed, setClaimed] = useState(false)
   const name = PRIZES.find(([p]) => p === id)?.[1] ?? ''
 
   useEffect(() => {
@@ -48,7 +49,14 @@ function PrizePreview({ initial }: { initial: string }) {
           </button>
         ))}
       </div>
-      <PrizeResult key={`${id}-${run}`} result={{ drawNo: 0, prizeId: id, prizeName: name, drawnAt: PREVIEW_TIME }} />
+      <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, marginBottom: 10 }}>
+        <input type="checkbox" checked={claimed} onChange={(e) => setClaimed(e.target.checked)} />
+        지급 완료 상태로 보기
+      </label>
+      <PrizeResult
+        key={`${id}-${run}-${claimed}`}
+        result={{ drawNo: 0, prizeId: id, prizeName: name, drawnAt: PREVIEW_TIME, claimedAt: claimed ? PREVIEW_TIME : null }}
+      />
       <p style={{ margin: '12px 0', color: '#7e8e99', fontSize: 12, textAlign: 'center' }}>
         개발용 미리보기 · 같은 버튼을 다시 누르면 효과 재생
       </p>

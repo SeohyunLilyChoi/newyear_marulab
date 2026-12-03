@@ -149,3 +149,4 @@ grant execute on function public.draw_prize(uuid) to anon, authenticated;
 -- ---------- 테스트 후 초기화 (이벤트 시작 전 꼭 실행) ----------
 --   truncate public.draws restart identity;
 --   update public.prize_slots set draw_id = null;
+--   (claim.sql의 지급 완료 기록도 draws에 있어 함께 지워짐)
