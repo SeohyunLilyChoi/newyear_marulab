@@ -1,5 +1,11 @@
+import { useState } from 'react'
 import robot from '../assets/quiz/character-robot.png'
+import gacha from '../assets/quiz/gacha-machine.png'
+import gachaGif from '../assets/quiz/gacha-machine.gif'
+import BottomButton from '../components/common/BottomButton'
+import PrizeResult from '../components/complete/PrizeResult'
 import MobileScreen from '../components/layout/MobileScreen'
+import { drawPrize, type DrawResult } from '../lib/draw'
 import type { QuizResult } from '../types/quiz'
 import styles from './CompletePage.module.css'
 
@@ -7,12 +13,39 @@ interface Props {
   result: QuizResult
 }
 
-/** Figma '학습 완료' 프레임 (8:135) */
+const DRAW_MIN_MS = 1800
+
+/** Figma '랜덤 상품 뽑기'(8:135) / '랜덤 상품 뽑기_뽑는 중'(13:125) 프레임 */
 function CompletePage({ result }: Props) {
   const percent = Math.round((result.firstTryCorrect / result.total) * 100)
+  const [draw, setDraw] = useState<DrawResult | null>(null)
+  const [drawing, setDrawing] = useState(false)
+  const [error, setError] = useState(false)
+
+  const handleDraw = async () => {
+    setDrawing(true)
+    setError(false)
+    try {
+      // 뽑기 GIF(0.9초 반복)가 두 번 돌 만큼은 보여 줌
+      const [res] = await Promise.all([drawPrize(), new Promise((r) => setTimeout(r, DRAW_MIN_MS))])
+      setDraw(res)
+    } catch (e) {
+      console.error(e)
+      setError(true)
+    } finally {
+      setDrawing(false)
+    }
+  }
 
   return (
-    <MobileScreen className={styles.enter}>
+    <MobileScreen
+      className={styles.enter}
+      footer={
+        draw || drawing ? undefined : (
+          <BottomButton label="랜덤 상품 뽑기" onClick={handleDraw} className={styles.drawBar} />
+        )
+      }
+    >
       <div className={styles.body}>
         <section className={styles.hero}>
           <div className={styles.robot}>
@@ -44,6 +77,20 @@ function CompletePage({ result }: Props) {
             </div>
           </div>
         </section>
+
+        {draw ? (
+          <PrizeResult result={draw} />
+        ) : drawing ? (
+          <div className={styles.machineDrawing} role="status" aria-label="상품을 뽑고 있어요">
+            <img className={styles.machineStill} src={gacha} alt="" />
+            <img className={styles.machineGif} src={gachaGif} alt="" />
+          </div>
+        ) : (
+          <div className={styles.machineIdle}>
+            <img src={gacha} alt="" />
+          </div>
+        )}
+        {error && <p className={styles.error}>뽑기에 실패했어요. 잠시 후 다시 눌러 주세요.</p>}
       </div>
     </MobileScreen>
   )

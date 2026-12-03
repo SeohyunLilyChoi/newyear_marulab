@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import LandingPage from './pages/LandingPage'
 import AppLinksPage from './pages/AppLinksPage'
+import LoadingPage from './pages/LoadingPage'
 import QuizPage from './pages/QuizPage'
 import CompletePage from './pages/CompletePage'
 import { lessonQuizSet, randomQuizSet } from './data/quizzes'
@@ -10,7 +11,7 @@ import type { QuizResult } from './types/quiz'
 const params = new URLSearchParams(window.location.search)
 const quizSet = params.get('set') === 'random' ? randomQuizSet : lessonQuizSet
 
-type Screen = { name: 'landing' } | { name: 'apps' } | { name: 'quiz' } | { name: 'complete'; result: QuizResult }
+type Screen = { name: 'landing' } | { name: 'apps' } | { name: 'loading' } | { name: 'quiz' } | { name: 'complete'; result: QuizResult }
 
 function App() {
   const [screen, setScreen] = useState<Screen>({ name: 'landing' })
@@ -20,9 +21,17 @@ function App() {
     setScreen(next)
     window.scrollTo(0, 0)
   }
+  // LoadingPage 타이머가 리렌더마다 다시 걸리지 않도록 고정
+  const startQuiz = useCallback(() => {
+    setScreen({ name: 'quiz' })
+    window.scrollTo(0, 0)
+  }, [])
 
   if (screen.name === 'apps') {
-    return <AppLinksPage onNext={() => go({ name: 'quiz' })} />
+    return <AppLinksPage onNext={() => go({ name: 'loading' })} />
+  }
+  if (screen.name === 'loading') {
+    return <LoadingPage onDone={startQuiz} />
   }
   if (screen.name === 'quiz') {
     return <QuizPage quizSet={quizSet} onFinish={(result) => go({ name: 'complete', result })} />

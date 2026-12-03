@@ -135,3 +135,71 @@
   border-radius: 3px;
   background: var(--color-correct-border);
 }
+
+/* ---------- 뽑기 ---------- */
+.body {
+  flex: 1;
+}
+
+/* 대기: 312×407, 아랫부분은 버튼 뒤 그라데이션에 살짝 가려짐 */
+.machineIdle {
+  flex-shrink: 0;
+  align-self: center;
+  width: 312px;
+  height: 407px;
+  overflow: hidden;
+}
+
+.machineIdle img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -14px;
+}
+
+/* 뽑는 중: 288×408, 정지 이미지 위에 GIF(Figma 크롭값 그대로) */
+.machineDrawing {
+  position: relative;
+  flex-shrink: 0;
+  align-self: center;
+  width: 288px;
+  height: 408px;
+  overflow: hidden;
+}
+
+.machineStill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.machineGif {
+  position: absolute;
+  top: 0;
+  left: -32.95%;
+  width: 167.05%;
+  height: 107.43%;
+  max-width: none;
+}
+
+/* Figma basic_button_02: 높이 188, 11%→61% 구간에서 흰색으로 */
+.drawBar {
+  height: 188px;
+  margin-top: -90px;
+  align-items: flex-end;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 11.328%, #fff 60.957%);
+  pointer-events: none;
+}
+
+.drawBar button {
+  pointer-events: auto;
+}
+
+.error {
+  color: var(--color-heart);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
