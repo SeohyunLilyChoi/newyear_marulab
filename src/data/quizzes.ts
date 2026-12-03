@@ -2,6 +2,7 @@ import type { Quiz, QuizSet } from '../types/quiz'
 
 // 1번: 사지선다 (직접 추가)
 // 2~7번 출처: year_end_tax_quiz.xlsx (연말정산 OX 퀴즈 6문항)
+// 8번: 사지선다 (직접 추가, 마루랩 연결 문항)
 // 정답 화면 = 해설(correctFeedback), 오답 화면 = 답을 알려주지 않는 힌트(wrongFeedback)
 function ox(id: string, question: string, answer: 'O' | 'X', explanation: string, hint: string): Quiz {
   return {
@@ -73,6 +74,22 @@ const yearEndTaxQuizzes: Quiz[] = [
     '**총급여 8,000만 원 이하**인 근로자가 주택 및 계약 관련 요건을 충족하면, 연간 월세 납부액 **1,000만 원 한도** 내에서 **15~17%**의 세액공제를 받을 수 있어요.',
     '근로자의 **주거비 부담**을 덜어 주는 공제도 있어요.',
   ),
+  {
+    id: 'year-end-tax-8',
+    type: 'choice',
+    question: '연말정산부터 투자까지,\n금융지식을 내 실력으로 만들려면?',
+    choices: [
+      '금융 용어를 최대한 많이 외우기',
+      '마루랩에서 직접 실습하며 훈련하기',
+      '전문가의 판단에 의존하기',
+      '투자 강의만 반복적으로 보기',
+    ],
+    answer: 1,
+    // 해설 문구 초안 (확정 문구 받으면 교체)
+    correctFeedback:
+      '금융지식은 **직접 해 보며 익힐 때** 내 실력이 돼요. 마루랩에서 **실전처럼 연습**하며 감각을 키워 보세요!',
+    wrongFeedback: '아는 것과 **할 수 있는 것**은 달라요. 직접 해 보는 방법을 떠올려 보세요.',
+  },
 ]
 
 const title = '13월의 월급,\n연말정산 퀴즈'
