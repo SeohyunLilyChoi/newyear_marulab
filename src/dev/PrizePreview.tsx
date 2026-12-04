@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import ParticipationGift from '../components/complete/ParticipationGift'
 import PrizeResult from '../components/complete/PrizeResult'
 import StaffClaim from '../components/complete/StaffClaim'
-import { APP_PRIZES, BIG_PRIZES } from '../constants/prizes'
+import { BIG_PRIZES } from '../constants/prizes'
 import MobileScreen from '../components/layout/MobileScreen'
 import { celebrate } from '../lib/celebrate'
 import { WrongStaffCodeError } from '../lib/draw'
@@ -27,7 +27,6 @@ function PrizePreview({ initial }: { initial: string }) {
   const [id, setId] = useState(PRIZES.some(([p]) => p === initial) ? initial : 'giftset')
   const [run, setRun] = useState(0)
   const [claimed, setClaimed] = useState(false)
-  const [giftClaimed, setGiftClaimed] = useState(false)
   const name = PRIZES.find(([p]) => p === id)?.[1] ?? ''
 
   useEffect(() => {
@@ -55,10 +54,7 @@ function PrizePreview({ initial }: { initial: string }) {
         ))}
       </div>
       <label style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: 12, marginBottom: 10 }}>
-        <input type="checkbox" checked={claimed} onChange={(e) => {
-            setClaimed(e.target.checked)
-            setGiftClaimed(e.target.checked)
-          }} />
+        <input type="checkbox" checked={claimed} onChange={(e) => setClaimed(e.target.checked)} />
         수령 완료 상태로 보기
       </label>
       <PrizeResult
@@ -69,10 +65,9 @@ function PrizePreview({ initial }: { initial: string }) {
         <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column' }}>
           <StaffClaim
             key={id}
-            inApp={APP_PRIZES.has(id)}
             onClaim={async (code) => {
               // 미리보기: 직원 코드 '0000'만 통과
-              if (!APP_PRIZES.has(id) && code !== '0000') throw new WrongStaffCodeError('wrong_code')
+              if (code !== '0000') throw new WrongStaffCodeError('wrong_code')
               return new Date().toISOString()
             }}
             onClaimed={() => setClaimed(true)}
@@ -80,11 +75,7 @@ function PrizePreview({ initial }: { initial: string }) {
         </div>
       )}
       <div style={{ marginTop: 16 }}>
-        <ParticipationGift
-          claimedAt={giftClaimed ? PREVIEW_TIME : null}
-          onClaim={async () => new Date().toISOString()}
-          onClaimed={() => setGiftClaimed(true)}
-        />
+        <ParticipationGift claimed={claimed} />
       </div>
       <p style={{ margin: '12px 0', color: '#7e8e99', fontSize: 12, textAlign: 'center' }}>
         개발용 미리보기 · 같은 버튼을 다시 누르면 효과 재생

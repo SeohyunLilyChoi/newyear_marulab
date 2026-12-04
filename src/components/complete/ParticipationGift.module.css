@@ -35,20 +35,6 @@
   word-break: keep-all;
 }
 
-.button {
-  flex-shrink: 0;
-  padding: 10px 18px;
-  border-radius: 10px;
-  background: var(--color-primary);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.button:disabled {
-  opacity: 0.5;
-}
-
 .done {
   flex-shrink: 0;
   color: var(--color-blue-gray);
@@ -60,13 +46,6 @@
 .claimed .text {
   filter: grayscale(1);
   opacity: 0.5;
-}
-
-.error {
-  margin-top: 2px;
-  color: var(--color-heart);
-  font-size: 12px;
-  font-weight: 600;
 }
 
 /* 결과 카드가 뜬 뒤 살짝 늦게 아래에서 올라옴 */

@@ -3,21 +3,19 @@ import { claimPrize, WrongStaffCodeError } from '../../lib/draw'
 import styles from './StaffClaim.module.css'
 
 interface Props {
-  /** 앱 안에서 지급하는 상품(열람권): 직원 코드 없이 '상품 수령하기' 한 번에 처리 */
-  inApp?: boolean
   onClaimed: (claimedAt: string) => void
-  /** 수령 처리 (기본: 서버 claim_prize). 오프라인 상품은 직원 코드를 받음. 미리보기에서는 서버 호출 없이 가짜 처리 */
-  onClaim?: (staffCode?: string) => Promise<string>
+  /** 수령 처리 (기본: 서버 claim_prize, 직원 코드 확인). 미리보기에서는 서버 호출 없이 가짜 처리 */
+  onClaim?: (staffCode: string) => Promise<string>
 }
 
-/** 결과 카드 아래: 부스에서 상품을 준 뒤 직원이 코드를 입력해 수령 완료 처리 */
-function StaffClaim({ inApp = false, onClaimed, onClaim = claimPrize }: Props) {
+/** 결과 카드 아래: 부스에서 상품을 준 뒤 직원이 코드를 입력해 수령 완료 처리 (모든 뽑기 상품 공통) */
+function StaffClaim({ onClaimed, onClaim = claimPrize }: Props) {
   const [open, setOpen] = useState(false)
   const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const claim = async (staffCode?: string) => {
+  const claim = async (staffCode: string) => {
     if (busy) return
     setBusy(true)
     setError(null)
@@ -34,18 +32,6 @@ function StaffClaim({ inApp = false, onClaimed, onClaim = claimPrize }: Props) {
     } finally {
       setBusy(false)
     }
-  }
-
-  if (inApp) {
-    // TODO(개발팀): 수령 처리 후 앱 내 지급 페이지 이동 등 실제 지급 연동
-    return (
-      <>
-        <button type="button" className={styles.open} onClick={() => claim()} disabled={busy}>
-          {busy ? '처리 중…' : '상품 수령하기'}
-        </button>
-        {error && <p className={styles.error}>{error}</p>}
-      </>
-    )
   }
 
   if (!open) {

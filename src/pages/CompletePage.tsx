@@ -7,10 +7,10 @@ import ParticipationGift from '../components/complete/ParticipationGift'
 import PrizeInGlass from '../components/complete/PrizeInGlass'
 import PrizeResult from '../components/complete/PrizeResult'
 import StaffClaim from '../components/complete/StaffClaim'
-import { APP_PRIZES, BIG_PRIZES } from '../constants/prizes'
+import { BIG_PRIZES } from '../constants/prizes'
 import MobileScreen from '../components/layout/MobileScreen'
 import { celebrate } from '../lib/celebrate'
-import { claimGift, drawPrize, getMyDraw, type DrawResult } from '../lib/draw'
+import { drawPrize, getMyDraw, type DrawResult } from '../lib/draw'
 import type { QuizResult } from '../types/quiz'
 import styles from './CompletePage.module.css'
 
@@ -105,12 +105,8 @@ function CompletePage({ result }: Props) {
         {draw ? (
           <>
             <PrizeResult result={draw} />
-            {!draw.claimedAt && <StaffClaim inApp={APP_PRIZES.has(draw.prizeId)} onClaimed={(claimedAt) => setDraw({ ...draw, claimedAt })} />}
-            <ParticipationGift
-              claimedAt={draw.giftClaimedAt}
-              onClaim={claimGift}
-              onClaimed={(giftClaimedAt) => setDraw({ ...draw, giftClaimedAt })}
-            />
+            {!draw.claimedAt && <StaffClaim onClaimed={(claimedAt) => setDraw({ ...draw, claimedAt })} />}
+            <ParticipationGift claimed={draw.claimedAt !== null} />
           </>
         ) : drawing ? (
           <div className={styles.machineDrawing} role="status" aria-label="상품을 뽑고 있어요">

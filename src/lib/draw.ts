@@ -69,19 +69,12 @@ export async function getMyDraw(): Promise<DrawResult | null> {
 /** 직원 코드가 틀렸을 때 claimPrize가 던지는 오류 */
 export class WrongStaffCodeError extends Error {}
 
-/** 지급 완료 처리. 오프라인 상품은 직원 코드(staffCode) 필요. 성공하면 완료 시각 */
-export async function claimPrize(staffCode?: string): Promise<string> {
-  const { data, error } = await supabase.rpc('claim_prize', { p_device_id: getDeviceId(), p_code: staffCode ?? null })
+/** 지급 완료 처리. 직원 코드(staffCode) 필요. 성공하면 완료 시각 */
+export async function claimPrize(staffCode: string): Promise<string> {
+  const { data, error } = await supabase.rpc('claim_prize', { p_device_id: getDeviceId(), p_code: staffCode })
   if (error) {
     if (error.message?.includes('wrong_code')) throw new WrongStaffCodeError('wrong_code')
     throw error
   }
-  return data as string
-}
-
-/** 참여 선물(모의투자금) 수령 처리. 성공하면 수령 시각 */
-export async function claimGift(): Promise<string> {
-  const { data, error } = await supabase.rpc('claim_gift', { p_device_id: getDeviceId() })
-  if (error) throw error
   return data as string
 }

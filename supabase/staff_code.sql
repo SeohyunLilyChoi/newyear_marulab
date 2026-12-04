@@ -2,7 +2,8 @@
 -- 오프라인 상품 수령 완료에 직원 코드 확인 추가 (claim.sql 실행 후, SQL Editor에서 이 파일 전체를 한 번 Run)
 --  - 부스에서 상품을 건넨 뒤 직원이 참가자 화면에 직원 코드를 입력해야 수령 완료 처리됨
 --  - 코드는 RLS로 막힌 표에 저장 → 공개 키로는 읽을 수 없고 claim_prize() 안에서만 비교
---  - 앱 안에서 지급하는 상품(강의 열람권, 'content')은 코드 없이 처리 (src/constants/prizes.ts의 APP_PRIZES와 맞춤)
+--  - 강의 열람권을 포함한 모든 뽑기 상품에 직원 코드 필요
+--  - 수령 완료 처리 때 참여 선물(모의투자금, gift_claimed_at)도 함께 수령 처리 (gift.sql 실행 후 Run)
 --
 --  ★ 아래 '0000'을 실제 직원 코드로 바꾼 뒤 Run 하세요. 나중에 바꿀 때:
 --      update public.app_secrets set value = '새코드' where key = 'staff_code';
@@ -39,12 +40,13 @@ begin
     raise exception 'no_draw';
   end if;
 
-  if v_prize <> 'content' and coalesce(p_code, '') is distinct from
+  if coalesce(p_code, '') is distinct from
      (select value from app_secrets where key = 'staff_code') then
     raise exception 'wrong_code';
   end if;
 
-  update draws set claimed_at = coalesce(claimed_at, now())
+  update draws set claimed_at      = coalesce(claimed_at, now()),
+                   gift_claimed_at = coalesce(gift_claimed_at, now())
    where device_id = p_device_id
   returning claimed_at into v_at;
   return v_at;
