@@ -19,7 +19,7 @@ as $$
    where d.device_id = p_device_id;
 $$;
 
--- 이전 버전(PIN 확인) 함수가 있으면 제거
+-- 이전 버전(PIN 확인) 함수가 있으면 제거 (※ 이 파일을 다시 Run 했다면 staff_code.sql도 다시 Run)
 drop function if exists public.claim_prize(uuid, text);
 
 -- 지급 완료 표시. 이미 완료된 건은 처음 완료 시각 유지

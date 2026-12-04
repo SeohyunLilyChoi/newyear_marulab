@@ -5,6 +5,7 @@ import StaffClaim from '../components/complete/StaffClaim'
 import { APP_PRIZES, BIG_PRIZES } from '../constants/prizes'
 import MobileScreen from '../components/layout/MobileScreen'
 import { celebrate } from '../lib/celebrate'
+import { WrongStaffCodeError } from '../lib/draw'
 
 /**
  * 개발 전용: 결과 카드 미리보기 (http://localhost:5173/?preview=giftset)
@@ -69,7 +70,11 @@ function PrizePreview({ initial }: { initial: string }) {
           <StaffClaim
             key={id}
             inApp={APP_PRIZES.has(id)}
-            onClaim={async () => new Date().toISOString()}
+            onClaim={async (code) => {
+              // 미리보기: 직원 코드 '0000'만 통과
+              if (!APP_PRIZES.has(id) && code !== '0000') throw new WrongStaffCodeError('wrong_code')
+              return new Date().toISOString()
+            }}
             onClaimed={() => setClaimed(true)}
           />
         </div>

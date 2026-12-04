@@ -29,6 +29,23 @@
   font-size: 13px;
 }
 
+.input {
+  margin-top: 6px;
+  padding: 12px;
+  border: 1px solid #dbe0e5;
+  border-radius: 10px;
+  background: #fff;
+  color: #1a1a1a;
+  font-size: 16px; /* iOS 확대 방지 */
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #1a1a1a;
+}
+
 .row {
   display: flex;
   gap: 8px;
