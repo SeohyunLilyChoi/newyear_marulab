@@ -133,8 +133,10 @@ begin
     v_prize := v_slot.prize_id;
   else
     -- 일반 상품: weight 비율대로 무작위
+    --  12/4 10:00~10:59 (KST)에만 젤리 대신 열람권만 (morning_content.sql 참고)
     select p.id into v_prize from prizes p
      where p.kind = 'common' and p.weight > 0
+       and not (p.id = 'haribo' and now() >= '2026-12-04 10:00+09' and now() < '2026-12-04 11:00+09')
      order by -ln(1 - random()) / p.weight
      limit 1;
   end if;
