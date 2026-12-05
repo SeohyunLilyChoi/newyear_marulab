@@ -52,7 +52,7 @@ insert into public.prizes (id, name, kind, weight) values
   ('pot',     '분유포트기',                     'scheduled', 0),
   ('calendar','2027년 탁상달력',                'scheduled', 0),
   ('cash',    '모의투자금 300만원',             'common',    0),  -- 참여 선물 (뽑기 제외)
-  ('content', '강의 열람권 5개',               'common',    2),
+  ('content', '강의 열람권 5개',               'common',    0),  -- 12/5부터 뽑기 제외 (jelly_only.sql)
   ('haribo',  '달콤한 젤리',                    'common',    1)
 on conflict (id) do update set name = excluded.name, kind = excluded.kind, weight = excluded.weight;
 

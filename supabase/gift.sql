@@ -7,7 +7,7 @@
 -- =====================================================================
 
 update public.prizes set weight = 0 where id = 'cash';     -- 뽑기에서 제외 (기존 기록 때문에 행은 남김)
-update public.prizes set weight = 2, name = '강의 열람권 5개' where id = 'content';
+update public.prizes set weight = 2, name = '강의 열람권 5개' where id = 'content';  -- ※ 12/5부터는 0 (jelly_only.sql). 이 파일을 다시 Run 했다면 jelly_only.sql도 다시 Run
 update public.prizes set weight = 1 where id = 'haribo';
 
 alter table public.draws add column if not exists gift_claimed_at timestamptz;
