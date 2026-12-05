@@ -6,20 +6,13 @@ import { BIG_PRIZES } from '../constants/prizes'
 import MobileScreen from '../components/layout/MobileScreen'
 import { celebrate } from '../lib/celebrate'
 import { WrongStaffCodeError } from '../lib/draw'
+import { PRIZES } from './previewPrizes'
 
 /**
  * 개발 전용: 결과 카드 미리보기 (http://localhost:5173/?preview=giftset)
  * import.meta.env.DEV 일 때만 App에서 렌더 → 배포 빌드에는 포함되지 않음
  * (배포 사이트에서 가짜 당첨 화면을 띄울 수 없게)
  */
-const PRIZES: [string, string][] = [
-  ['giftset', '릴리키위 프리미엄 4종 선물세트'],
-  ['tumbler', '스마트 UVC LED 살균 텀블러'],
-  ['pot', '분유포트기'],
-  ['calendar', '2027년 탁상달력'],
-  ['content', '강의 열람권 5개'],
-  ['haribo', '달콤한 젤리'],
-]
 
 const PREVIEW_TIME = new Date().toISOString()
 

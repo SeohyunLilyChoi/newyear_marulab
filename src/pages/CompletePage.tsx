@@ -1,16 +1,11 @@
 import { useEffect, useState } from 'react'
 import robot from '../assets/quiz/character-robot.png'
 import gacha from '../assets/quiz/gacha-machine.png'
-import gachaGif from '../assets/quiz/gacha-machine.gif'
-import BottomButton from '../components/common/BottomButton'
 import ParticipationGift from '../components/complete/ParticipationGift'
-import PrizeInGlass from '../components/complete/PrizeInGlass'
 import PrizeResult from '../components/complete/PrizeResult'
 import StaffClaim from '../components/complete/StaffClaim'
-import { BIG_PRIZES } from '../constants/prizes'
 import MobileScreen from '../components/layout/MobileScreen'
-import { celebrate } from '../lib/celebrate'
-import { drawPrize, getMyDraw, type DrawResult } from '../lib/draw'
+import { getMyDraw, type DrawResult } from '../lib/draw'
 import type { QuizResult } from '../types/quiz'
 import styles from './CompletePage.module.css'
 
@@ -18,59 +13,28 @@ interface Props {
   result: QuizResult
 }
 
-const DRAW_MIN_MS = 1800
-
-/** Figma '랜덤 상품 뽑기'(8:135) / '랜덤 상품 뽑기_뽑는 중'(13:125) 프레임 */
+/** Figma '학습 완료' 기반. 뽑기는 부스 공용 태블릿(?mode=draw, DrawStationPage)에서 진행
+ *  이 화면은 퀴즈 완료 확인용: 부스 직원에게 보여 주고 태블릿에서 뽑음
+ *  (12/4까지 폰에서 이미 뽑은 기기는 기존 결과·수령 버튼을 그대로 보여 줌) */
 function CompletePage({ result }: Props) {
   const percent = Math.round((result.firstTryCorrect / result.total) * 100)
   const [draw, setDraw] = useState<DrawResult | null>(null)
-  const [drawing, setDrawing] = useState(false)
-  const [error, setError] = useState(false)
-  // 들어오자마자 이 기기가 이미 상품을 받았는지 확인 (확인 전에는 뽑기 버튼 숨김)
-  const [checking, setChecking] = useState(true)
 
   useEffect(() => {
     let alive = true
     getMyDraw()
       .then((mine) => {
-        // 지급 완료된 기기는 퀴즈를 다시 풀어도 뽑기 없이 완료 카드만
-        if (alive && mine?.claimedAt) setDraw(mine)
+        if (alive && mine) setDraw(mine)
       })
-      .catch((e) => console.error(e)) // 조회 실패 시 그냥 뽑기 버튼 표시 (뽑기 자체가 기존 결과를 돌려줌)
-      .finally(() => alive && setChecking(false))
+      .catch((e) => console.error(e)) // 조회 실패 시 그냥 부스 안내 표시
     return () => {
       alive = false
     }
   }, [])
 
-  const showDrawButton = !checking && !draw && !drawing
-
-  const handleDraw = async () => {
-    setDrawing(true)
-    setError(false)
-    try {
-      // 뽑기 GIF(0.9초 반복)가 두 번 돌 만큼은 보여 줌
-      const [res] = await Promise.all([drawPrize(), new Promise((r) => setTimeout(r, DRAW_MIN_MS))])
-      setDraw(res)
-      if (!res.claimedAt) celebrate(BIG_PRIZES.has(res.prizeId))
-    } catch (e) {
-      console.error(e)
-      setError(true)
-    } finally {
-      setDrawing(false)
-    }
-  }
-
   return (
-    <MobileScreen
-      className={`${styles.enter} ${styles.scrollLayout}`}
-      footer={
-        !showDrawButton ? undefined : (
-          <BottomButton label="랜덤 상품 뽑기" onClick={handleDraw} className={styles.drawBar} />
-        )
-      }
-    >
-      <div className={showDrawButton ? `${styles.body} ${styles.withBar}` : styles.body}>
+    <MobileScreen className={`${styles.enter} ${styles.scrollLayout}`}>
+      <div className={styles.body}>
         <section className={styles.hero}>
           <div className={styles.robot}>
             <div className={styles.robotCrop}>
@@ -80,7 +44,7 @@ function CompletePage({ result }: Props) {
 
           <div className={styles.heading}>
             <h1 className={styles.title}>퀴즈를 마쳤어요!</h1>
-            <p className={styles.subtitle}>랜덤 상품을 받아보세요.</p>
+            <p className={styles.subtitle}>부스에서 랜덤 상품을 뽑아 보세요.</p>
           </div>
 
           <div className={styles.progressCard}>
@@ -108,18 +72,17 @@ function CompletePage({ result }: Props) {
             {!draw.claimedAt && <StaffClaim onClaimed={(claimedAt) => setDraw({ ...draw, claimedAt })} />}
             <ParticipationGift claimed={draw.claimedAt !== null} />
           </>
-        ) : drawing ? (
-          <div className={styles.machineDrawing} role="status" aria-label="상품을 뽑고 있어요">
-            <img className={styles.machineStill} src={gacha} alt="" />
-            <img className={styles.machineGif} src={gachaGif} alt="" />
-          </div>
         ) : (
-          <div className={styles.machineIdle}>
+          <section className={styles.boothGuide}>
             <img src={gacha} alt="" />
-            <PrizeInGlass />
-          </div>
+            <p className={styles.boothTitle}>이 화면을 부스 직원에게 보여 주세요</p>
+            <p className={styles.boothDesc}>
+              킨텍스 제2전시장 6홀 마루랩 부스의
+              <br />
+              태블릿에서 랜덤 상품을 뽑을 수 있어요.
+            </p>
+          </section>
         )}
-        {error && <p className={styles.error}>뽑기에 실패했어요. 잠시 후 다시 눌러 주세요.</p>}
       </div>
     </MobileScreen>
   )

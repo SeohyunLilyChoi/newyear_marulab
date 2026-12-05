@@ -1,0 +1,169 @@
+/* 부스 공용 태블릿·데스크톱 브라우저용 뽑기 화면 (?mode=draw)
+   - 화면 전체 사용, 가운데 정렬
+   - 뽑기 기계·결과 카드는 모바일 기준(312px) 부품을 zoom으로 확대 (안쪽 px 위치 그대로 유지)
+   - 가로 화면(900px 이상): 결과 카드 | 수령 처리 두 칸 */
+
+.station {
+  --scale: 1.25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  min-height: 100dvh;
+  padding: 40px 32px 48px;
+  background: linear-gradient(to bottom, var(--color-bg-blue), #fff 55%);
+  box-sizing: border-box;
+  animation: fade-in 0.4s ease both;
+}
+
+@media (min-height: 900px) {
+  .station {
+    --scale: 1.5;
+  }
+}
+
+@media (max-height: 720px) {
+  .station {
+    --scale: 1;
+    gap: 16px;
+    padding-top: 24px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- 제목 ---------- */
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  color: #1a1a1a;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.subtitle {
+  color: var(--color-blue-gray);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* ---------- 본문 ---------- */
+.stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+}
+
+/* 뽑기 기계(대기·뽑는 중): 모바일 크기 그대로 두고 확대 */
+.machine {
+  zoom: var(--scale);
+}
+
+/* 대기 기계는 모바일처럼 아랫단을 자르지 않고 전체 표시 (312 × 443) */
+.machine > .idleFull {
+  height: 443px;
+}
+
+.machine > .idleFull > img {
+  margin-top: 0;
+}
+
+/* ---------- 버튼 ---------- */
+.primary {
+  width: min(480px, 100%);
+  padding: 24px 16px;
+  border-radius: 16px;
+  background: var(--color-line-blue);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(60, 120, 255, 0.25);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.primary:active {
+  transform: scale(0.98);
+}
+
+.primary:disabled {
+  opacity: 0.4;
+}
+
+/* ---------- 결과 ---------- */
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: min(560px, 100%);
+}
+
+/* 결과 카드: 모바일 카드(약 360px 폭)를 확대 */
+.card {
+  width: 360px;
+  zoom: var(--scale);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* 수령 처리·참여 선물 부품도 태블릿에서 손가락으로 누르기 좋게 확대 */
+.side > :not(.primary) {
+  zoom: 1.2;
+}
+
+.side .primary {
+  width: 100%;
+  margin-top: 8px;
+}
+
+@media (min-width: 900px) {
+  .result {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    width: min(1100px, 100%);
+  }
+
+  .side {
+    width: 420px;
+  }
+}
+
+.error {
+  color: var(--color-heart);
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .station {
+    animation: none;
+  }
+}
